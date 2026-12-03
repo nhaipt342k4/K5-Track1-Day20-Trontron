@@ -75,15 +75,49 @@ Cả 4 thuộc `AI20K Level 3-4`. Mọi tin của 4 người được gắn nhã
 
 ## So với số đông
 
-*(Điền sau khi đủ 4 chân dung.)*
+**Nhãn A của 174 tin của 4 pro user, tách theo ai mở lời:**
+
+| Ai mở lời | Số tin | `hoi_sau` + `neu_y_rieng` | % sâu |
+|---|---:|---:|---:|
+| **Bạn học AI hỏi ngược, người học trả lời** (`kieu = reply`) | 42 | 19 | **45%** |
+| Người học tự hỏi (`question`, `mention`) | 132 | 17 | 13% |
+
+Cả 4 người đều có tin trả lời sâu hơn tin tự hỏi: HV2CCF09 12/30 so với 2/8; HV949369 3/6 so với 6/30; HVFE6ABE 3/4 so với 7/47; HV2F457E 1/2 so với 2/47.
+
+**Số đông thì sao:**
+- 396/588 người hoạt động (67%) từng thấy bạn học AI lên tiếng, tổng cộng **16.343 lần** hiện ra.
+- Chỉ **40 người (10% số người đã thấy)** từng trả lời. Tổng 167 tin trả lời, tức khoảng **1 tin trả lời cho mỗi 100 lần** bạn học AI nói.
+- **34/40 người từng trả lời thuộc nhóm pro.**
+- Nhóm Học đều và Ghé qua trung bình chỉ 0,01–0,02 tin trả lời mỗi người.
+
+**Điều pro làm mà nhóm khác không làm:** họ **đáp lại khi bị hỏi ngược**, và đây là chỗ sinh ra phần lớn ý riêng có lý do. Nhóm Học đều cũng xem video khá đều (47,6% xem hết ≥ 1 video) nhưng hỏi AI gần như chỉ bằng nút bôi đen (83% tin), và gần như không trả lời bạn học AI.
+
+**Có dạy được qua thiết kế không:** có thể. Hành vi này đang được kích hoạt bởi chính sản phẩm (bạn học AI hỏi ngược), chỉ là 99% lời hỏi ngược không được đáp. Xem đề xuất.
 
 ## Insight (mỗi insight có ít nhất 2 mã tin từ 2 người khác nhau)
-1.
-2.
 
-**Đề xuất cho sản phẩm:**
+1. **Ý riêng của người học sinh ra chủ yếu khi bạn học AI hỏi ngược, không phải khi người học tự hỏi.**
+   - Ở 4 pro user, 45% tin trả lời bạn học AI là `hoi_sau` hoặc `neu_y_rieng`, so với 13% tin tự hỏi.
+   - Dẫn chứng: T01004 và T01441 (HV2CCF09 giải thích vì sao hoàn phí phải chặt hơn tra đơn, vì sao email là công cụ có tác động); T00676 (HV949369 giải thích vì sao model không biết thời tiết); T00902 và T00903 (HVFE6ABE chỉ ra câu "tư vấn mua đồ" thiếu gì).
+   - Khi tự hỏi, cùng những người này phần lớn hỏi định nghĩa hoặc xin tóm tắt (T01168, T01906 của HV949369; T01385, T01389, T01391 của HV2F457E).
+   - Mẫu 300 tin cho kết quả cùng hướng: 10/26 tin `tra_loi_kiem_tra_hieu` (38%) là `neu_y_rieng`, cao nhất trong các nhu cầu.
 
-**Sự kiện còn thiếu:**
+2. **Trợ giảng hay bị câu quiz đang mở "kéo" đi, trả lời lạc câu người học hỏi.** Khi chấm 20 câu trả lời của AI (5 câu × 4 người), **7/20 có vấn đề**. Ba người gặp cùng một kiểu:
+   - T00918 (HV2F457E): hỏi máy tính cầm tay có phải AI không, được trả lời về câu quiz phân loại cảm xúc.
+   - T00980 (HV2CCF09): trả lời B, AI nói "đúng là B chứ không phải C".
+   - T01707 (HVFE6ABE): hỏi cách tính confusion matrix, AI nhắc lại đáp án quiz.
+   - Thêm 2 lần từ chối nhầm hoặc trả lời không liên quan: T00833, T00972 (HVFE6ABE).
+   - Có 219 tin trong toàn data được gửi khi đang làm bài (`dang_lam_bai` có giá trị). Chưa chấm hết, nên **chưa nói được tỷ lệ chung**, chỉ thấy kiểu lỗi lặp ở 3/4 người.
+
+**Đề xuất cho sản phẩm:** sau mỗi câu trả lời cho tin **bấm nút** hoặc **xin tóm tắt**, cho một bạn học AI hỏi ngược **một câu ngắn về đúng ý vừa giải thích** (ví dụ "vậy theo bạn trường hợp X thì sao?"), thay vì hỏi ngược theo mốc video như hiện nay.
+- **Lý do:** nhóm Học đều (35% người hoạt động) hỏi AI gần như chỉ bằng nút. Kiểu tương tác sinh ra ý riêng nhiều nhất là trả lời câu hỏi ngược.
+- **Đo:** North Star (người có buổi học chủ động mỗi tuần) và % tin trả lời bạn học AI là `neu_y_rieng`.
+- **Canh chừng:** % người tắt hoặc phớt lờ bạn học AI (cần thêm sự kiện), tránh làm phiền. Đã có người bảo AI im lặng (T00382, T00404).
+
+**Sự kiện còn thiếu:** **kết quả câu hỏi bật lên giữa video**, gồm câu nào, chọn đáp án gì, đúng hay sai, lần thử thứ mấy.
+- Hiện log chỉ có nút "Vì sao mình chọn sai câu này?" (nghĩa là có lần sai) và `dang_lam_bai` (đang làm hay đã làm). Không biết người học trả lời đúng bao nhiêu.
+- Thiếu nó thì không đo được "hiểu bài", chỉ đo được "xem" và "hỏi".
+- Thêm nữa: không có sự kiện người học **đánh giá câu trả lời của AI** (hữu ích hay không). Vì vậy insight 2 phải chấm tay.
 
 ## Trả lời sếp (Bước 3)
 
@@ -91,12 +125,14 @@ Cả 4 thuộc `AI20K Level 3-4`. Mọi tin của 4 người được gắn nhã
 
 **Kết luận** (Có / Không / Chưa đủ chứng cứ):
 
+**Chưa đủ chứng cứ để nói sản phẩm giúp người học hiểu bài.** Log không ghi đúng hay sai ở câu hỏi giữa video. Những gì đo được cho thấy **chỉ một nhóm nhỏ thật sự học chủ động**. Tính năng AI **đáng đầu tư tiếp, nhưng vào kiểu tương tác "bạn học AI hỏi ngược"**, không phải vào tăng số tin nhắn: đó là chỗ sinh ra ý riêng của người học.
+
 | Con số chứng minh | Định nghĩa | Mẫu số |
 |---|---|---|
-| | | |
-| | | |
-| | | |
+| **30,0%** (160/533) người học xem hết ≥ 1 video trong 7 ngày đầu | Activation: phủ ≥ 90% độ dài một video (gộp đoạn trùng), trong 7 ngày kể từ ngày có dấu vết đầu tiên | 533 người hoạt động từ 07/10 (sau khi lọc test, UAT, nội bộ) có ngày đầu ≤ 23/11, đủ 7 ngày quan sát |
+| **8–19%** người hoạt động mỗi tuần có "buổi học chủ động" (tuần 09/11: 47/402 · 16/11: 38/203 · 23/11: 20/245) | North Star: trong tuần, cùng một ngày học vừa xem hết ≥ 1 video, vừa tự tạo ý (tin tự viết cho AI, không tính bấm nút hay chép câu gợi ý; hoặc viết Sổ hiểu bài) | Số người có ≥ 1 ngày hoạt động trong tuần đó |
+| **45%** (19/42) tin trả lời bạn học AI là ý sâu, so với **13%** (17/132) tin tự hỏi; nhưng chỉ **10%** người thấy bạn học AI từng trả lời (40/396) | Nhãn A `hoi_sau` + `neu_y_rieng` trên toàn bộ tin của 4 pro user; trả lời = `kieu = reply` | 174 tin của 4 pro user; 396 người hoạt động có ≥ 1 lời bạn học AI hiện ra |
 
-**Một đề xuất cho đội sản phẩm:**
+**Một đề xuất cho đội sản phẩm:** cho bạn học AI hỏi ngược một câu ngắn ngay sau mỗi câu trả lời cho tin bấm nút hoặc xin tóm tắt. Đo bằng North Star theo tuần (mục tiêu: tăng tỷ lệ tuần từ ~12% lên 20%), canh chừng tỷ lệ người bảo AI im lặng.
 
-**Một điều tracking còn thiếu:**
+**Một điều tracking còn thiếu:** sự kiện **trả lời câu hỏi giữa video** (câu, đáp án chọn, đúng hay sai, lần thử). Có nó thì mới so được "người hỏi AI trước khi làm câu hỏi có trả lời đúng nhiều hơn không", tức là trả lời thẳng câu "có giúp hiểu bài không".
