@@ -12,9 +12,13 @@
 | Trả lời bạn học AI trong box chat | `05_tutor_chat.csv`, đối chiếu lời bạn học AI trong `06_ai_classmate_messages.csv` | `kieu`, `agent_duoc_goi`, `dang_tra_loi_loi_ai_ma`, `loi_ai_ma` | Cho biết có tương tác và lời AI nào được trả lời; không tự đo được độ sâu hay chất lượng câu trả lời của người học. |
 | Viết ý hiểu vào Sổ hiểu bài và nhờ Snoop nhận xét | `07_notebook_entries.csv`, `08_notebook_events.csv` | `che_do`, `y_chinh`, `hoc_vien_viet`, `snoop_nhan_xet`, `so_lan_nho_nhan_xet`, `su_kien` | Ghi nhận ý đã viết và thao tác nhận xét; không có điểm đạt/không đạt được tính sẵn, nên nhận xét của Snoop chưa phải bằng chứng chắc chắn rằng người học đã hiểu. |
 
-**Câu hỏi Snoop và câu trả lời** (ảnh chụp): ![](./img/snoop-1.png)
+**Câu hỏi Snoop và câu trả lời** (ảnh chụp của Kiên Cường): ![](./img/snoop-1.png)
 
 Câu trả lời giúp tôi hiểu rõ hơn rằng một từ tiếng Việt có thể được tách thành nhiều token và cách này có thể khác với tiếng Anh. Tuy nhiên, tôi vẫn chưa rõ mỗi từ cụ thể sẽ tương ứng với bao nhiêu token; câu trả lời chưa đưa ví dụ thực tế.
+
+**Ảnh của Hà Anh:** ![](./img/snoop-2.png)
+
+Hỏi vì sao làm sản phẩm AI người ta hay nghĩ ngay tới chatbot. Snoop trả lời ba ý, rồi chỉ về đúng đoạn trong bài ("Nhìn thấy giải pháp trước khi thấy bài toán", mốc 01:53–02:33), kèm nút nhảy tới mốc video. Dấu vết của lượt này nằm ở `05_tutor_chat` (`kieu = question`). Các mốc video Snoop gợi ý thì log không ghi người học có bấm hay không.
 
 ## Core Action Card (Bước 2)
 
