@@ -263,14 +263,120 @@ Nhóm đọc từng dòng dấu vết của 10 cặp (bản đã giấu kết qu
 
 ## Đối chiếu với AI (Bước 4)
 **Câu hỏi 1:** "Bao nhiêu % người học xem hết video?"
-- Câu trả lời của AI (dán nguyên):
-- Số của chúng tôi:
-- Khác ở đâu, vì sao, bên nào đúng hơn theo tiêu chí nào:
+
+- **Câu trả lời của AI (dán nguyên):**
+
+  > Áp dụng quy tắc xem hết = tổng thời lượng các đoạn đã phát không trùng lặp ≥90% độ dài video (đối chiếu từ 04_video_events.csv, 03_videos.csv và 01_learners.csv), kết quả cụ thể theo từng góc nhìn như sau:
+  >
+  > 1. Tính theo cấp độ Người học (ma_hv)
+  > Trên tổng số người học có mở video (594 học viên): Có 199 / 594 người học xem hết ít nhất 1 video, chiếm 33,50%.
+  >
+  > Trên tổng số học viên toàn hệ thống (2.115 học viên): Có 199 / 2.115 người học xem hết ít nhất 1 video, chiếm 9,41%.
+  >
+  > Xem hết toàn bộ các video đã mở: Chỉ có 3 / 594 học viên có mở video (0,51%, tương đương 0,14% toàn hệ thống) hoàn thành ≥90% tất cả các video mà họ từng mở.
+  >
+  > Tỷ lệ hoàn thành trung bình của mỗi học viên có mở video: Trung bình mỗi người xem hết 16,57% số video họ đã mở (tương đương 3,43 video/người, trung vị là 0 video).
+  >
+  > 2. Tính theo cấp độ Lượt xem (cặp người học × video)
+  > Nếu tính trên tổng số lượt mở học từng video riêng biệt:
+  >
+  > | Chỉ số đo lường | Số lượng | Tỷ lệ (%) |
+  > |---|---|---|
+  > | Tổng số cặp người học × video đã mở | 5.063 | 100,00% |
+  > | Số cặp đạt mức xem hết (≥90% thời lượng) | 2.040 | 40,29% |
+  > | Số cặp chưa xem hết (<90% thời lượng) | 3.023 | 59,71% |
+  >
+  > (Ghi chú: Nếu chỉ dựa vào sự kiện video_ended thay vì tính gộp đoạn phát ≥90%, số cặp ghi nhận kết thúc là 2.001 / 5.063, tương đương 39,52%).
+
+- **Số của chúng tôi:** **41,2%** cặp người × video xem hết (2.032/4.931), luật R2: phần đã phát gộp đoạn xem lại phủ ≥ 90%, sau khi lọc tài khoản (N1). Theo người: 196/584 = 33,6% người có mở video đã xem hết ít nhất 1 video.
+
+- **Khác ở đâu, vì sao:**
+
+  | | AI | Nhóm | Vì sao khác |
+  |---|---|---|---|
+  | Cặp người × video | 5.063 | 4.931 | AI **không lọc tài khoản**: 101 cặp thuộc 10 tài khoản `dev` và `(không ghi)` (UAT) vẫn nằm trong mẫu số |
+  | Người có mở video | 594 | 584 | Cùng lý do: 10 tài khoản test |
+  | % cặp xem hết | 40,3% | 41,2% | Tài khoản test mở nhiều nhưng ít xem hết, nên kéo tỷ lệ xuống |
+  | % người xem hết ≥ 1 video | 33,5% | 33,6% | Gần như trùng |
+  | Mẫu số "toàn hệ thống" | 2.115 → 9,4% | (không dùng) | 2.115 gồm cả tài khoản test và người chưa từng mở app. 9,4% trộn "không xem hết" với "không vào", nên không dùng được |
+
+  **Bên nào đúng hơn, theo tiêu chí nào:**
+  - **Luật đo:** nhóm hỏi nguyên câu, không đưa quy tắc. AI **tự chọn** luật gộp đoạn không trùng ≥ 90%, giống luật R2 của nhóm, nên số gần nhau. Đây là điểm AI làm tốt.
+  - **Lọc tài khoản (tiêu chí 1):** AI không lọc. Ở metric này lệch chỉ khoảng 1 điểm vì tài khoản test ít. Nhưng ở metric chat, tài khoản `dev` và `labcoach-k3` gửi rất nhiều tin, nên bỏ lọc sẽ lệch nặng hơn.
+  - **Chọn một con số (tiêu chí 2):** AI đưa 6 con số với 3 mẫu số khác nhau (594, 2.115, 5.063) và không nói nên dùng số nào. Câu hỏi "bao nhiêu % người học xem hết video" chưa có câu trả lời. Nhóm chọn đơn vị cặp người × video vì đây là đơn vị của core action "xem hết một video" (ngã rẽ N3).
+  - **`video_ended` (tiêu chí 3):** AI ghi rằng `video_ended` cho 39,5%, gần với 40,3%, nên dễ khiến người đọc nghĩ hai cách đo tương đương. Hai tổng gần nhau nhưng tập cặp khác nhau: 97 cặp có `video_ended` mà phủ dưới 90% (61 cặp phủ dưới 50%, phần lớn do tua tới cuối), bù lại là 152 cặp phủ ≥ 90% mà không có `video_ended`. Tổng 249 cặp bị xếp sai (5%) nhưng hai sai số triệt tiêu nhau. AI không chỉ ra chỗ này.
+  - **Kết luận:** số của nhóm đúng hơn vì đã lọc tài khoản, chọn một đơn vị kèm lý do và đã kiểm tay (khớp 10/10). Phần AI làm đúng là tự nghĩ ra việc gộp đoạn xem lại.
 
 **Câu hỏi 2:** "Bao nhiêu % người học dùng trợ giảng AI?"
-- Câu trả lời của AI:
-- Số của chúng tôi:
-- Khác ở đâu, vì sao:
+
+- **Câu trả lời của AI (dán nguyên, cùng phiên, cùng 4 file):**
+
+  ```python
+  import pandas as pd
+
+  learners = pd.read_csv('01_learners.csv')
+  events = pd.read_csv('04_video_events.csv')
+  chat = pd.read_csv('05_tutor_chat.csv')
+
+  all_users = set(learners['ma_hv'])
+  video_users = set(events['ma_hv'])
+  chat_users = set(chat['ma_hv'])
+  active_users = video_users | chat_users
+
+  print("Total learners:", len(all_users))
+  print("Chat users:", len(chat_users))
+  print("Pct of total learners:", round(len(chat_users)/len(all_users)*100, 2))
+  print("Pct of active learners (video or chat):", round(len(chat_users)/len(active_users)*100, 2))
+  print("Pct of video learners:", round(len(chat_users & video_users)/len(video_users)*100, 2))
+  print("Total messages:", len(chat))
+  print("Avg messages per chat user:", round(len(chat)/len(chat_users), 2))
+  print("Median messages per chat user:", chat.groupby('ma_hv').size().median())
+  print("Top agent:", chat['agent_tra_loi'].value_counts().head(2).to_dict())
+  ```
+
+  ```text
+  Total learners: 2115
+  Chat users: 299
+  Pct of total learners: 14.14
+  Pct of active learners (video or chat): 44.43
+  Pct of video learners: 37.04
+  Total messages: 2213
+  Avg messages per chat user: 7.4
+  Median messages per chat user: 3.0
+  Top agent: {'Trợ giảng Snoop': 2009, 'Ducky Hay Hỏi': 85}
+  ```
+
+  > Từ dữ liệu của 2.213 lượt tương tác do **299 học viên** duy nhất thực hiện trong `05_tutor_chat.csv` (đối chiếu với danh sách 2.115 học viên trong `01_learners.csv` và 594 học viên xem video trong `04_video_events.csv`), tỷ lệ người học sử dụng trợ giảng AI theo từng mẫu số cụ thể là:
+  >
+  > * **Trên tổng số học viên toàn hệ thống (2.115 học viên):** Có **299 / 2.115** học viên sử dụng trợ giảng AI, đạt **14,14%**.
+  > * **Trên nhóm học viên có hoạt động học tập (673 học viên từng mở video hoặc nhắn tin):** Có **299 / 673** học viên dùng trợ giảng AI, đạt **44,43%**.
+  > * **Trên nhóm học viên có mở video bài giảng (594 học viên):** Có **220 / 594** học viên dùng trợ giảng AI, đạt **37,04%** *(79 học viên còn lại chỉ tương tác với trợ giảng AI mà chưa ghi nhận sự kiện mở video)*.
+  >
+  > ### Tổng quan mức độ sử dụng trợ giảng AI (nhóm 299 học viên)
+  >
+  > | Chỉ số | Giá trị |
+  > | --- | --- |
+  > | **Tổng số tin nhắn (`ma_tin`)** | 2.213 tin |
+  > | **Trung bình / Trung vị số tin mỗi học viên** | 7,40 tin / 3,0 tin |
+  > | **Agent phản hồi chính** | Trợ giảng Snoop (2.009 tin — 90,78%) |
+  > | **Kênh tương tác phổ biến nhất** | `video_question` (1.977 tin — 89,34%) |
+
+- **Số của chúng tôi:** **28,6%** người hoạt động (168/588) **tự viết** ít nhất một tin cho AI từ 07/10 đến 30/11 (không tính tin bấm nút và tin chép câu gợi ý). Nếu tính mọi tin, kể cả bấm nút: 205/588 = 34,9%.
+
+- **Khác ở đâu, vì sao:**
+
+  | | AI | Nhóm | Vì sao khác |
+  |---|---|---|---|
+  | Người dùng chat | 299 | 205 (trong cửa sổ) | (1) AI **không lọc tài khoản**: 8 tài khoản `dev` / `(không ghi)` với 164 tin. (2) AI **không giới hạn thời gian**: 86 người chỉ chat trước 07/10, ngoài cửa sổ đo (ngã rẽ N2) |
+  | Mẫu số | 2.115 / 673 / 594 | 588 người hoạt động | AI tự dựng mẫu số "hoạt động" bằng video ∪ chat, mỗi file một khoảng thời gian. Không có mẫu số nào trùng định nghĩa người hoạt động |
+  | "Dùng" là gì | Có ≥ 1 dòng trong file 05 | Có ≥ 1 tin **tự viết** | 40% tin là bấm nút (bôi đen slide, "Vì sao mình chọn sai câu này?") hoặc chép câu gợi ý. Bấm nút có dùng AI nhưng không phải người học tự hỏi |
+  | "Trợ giảng AI" | Gộp mọi agent | Gộp mọi agent | AI tự in ra rằng có `Ducky Hay Hỏi` (bạn học AI) mà vẫn gộp chung, không hỏi lại "trợ giảng" là Snoop hay mọi AI |
+  | 79 người "chỉ chat, không mở video" | Ghi là chưa mở video | Do log | File 04 chỉ ghi từ 06/10, còn file 05 ghi từ 16/09. 78/79 người này chat xong hết trước 06/10, nên không thể có dấu vết video. Đây là khoảng trống log, không phải hành vi (khớp ngã rẽ N2) |
+
+  **Bên nào đúng hơn, theo tiêu chí nào:**
+  - **Khác xa câu 1.** AI đưa ba con số 14% / 44% / 37%, gấp tới 3 lần nhau, và không nói nên dùng số nào. Con số 44,4% là sai lệch nặng nhất: mẫu số "video ∪ chat" kéo vào mọi người chat ở bất kỳ thời điểm nào, kể cả tài khoản test.
+  - **Định nghĩa "dùng":** câu hỏi của sếp là về hành vi học. Nhóm đo người tự viết, vì bấm nút chỉ là gửi câu có sẵn (Chặng 3: 37% tin trong mẫu 300 là `bam_nut`). AI không xét điều này vì nhìn file 05 chỉ thấy các dòng, không đọc nội dung.
+  - **Kết luận:** câu 1 AI gần đúng vì luật "xem hết" có một cách hiểu tự nhiên. Câu 2 AI lệch xa vì "dùng" và "người học" đều cần quyết định (lọc tài khoản, cửa sổ thời gian, bấm nút có tính không). AI không đưa ra quyết định nào mà rải nhiều mẫu số. **AI chạy được phép tính, nhưng các ngã rẽ thì nhóm phải tự quyết.**
 
 ## Dashboard (Bước 5)
 
