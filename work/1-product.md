@@ -20,6 +20,10 @@ Câu trả lời giúp tôi hiểu rõ hơn rằng một từ tiếng Việt có
 
 Hỏi vì sao làm sản phẩm AI người ta hay nghĩ ngay tới chatbot. Snoop trả lời ba ý, rồi chỉ về đúng đoạn trong bài ("Nhìn thấy giải pháp trước khi thấy bài toán", mốc 01:53–02:33), kèm nút nhảy tới mốc video. Dấu vết của lượt này nằm ở `05_tutor_chat` (`kieu = question`). Các mốc video Snoop gợi ý thì log không ghi người học có bấm hay không.
 
+**Ảnh của Nhài:** ![](./img/snoop-3.png)
+
+Hỏi khi nào nên dùng Agent thay vì Rule hay Workflow. Snoop nói rõ "bài chưa tới phần đó", tóm tắt nguyên tắc chọn mức (Agent, Workflow, Rule) và hẹn Phần 4 sẽ nói kỹ. Trợ giảng bám nội dung buổi học ("grounding"), không trả lời vượt bài. Hỏi trước nội dung thì nhận được câu trả lời ngắn kèm lời hẹn. Log ghi được câu hỏi và câu trả lời, nhưng không ghi được việc người học có quay lại Phần 4 vì lời hẹn này hay không.
+
 ## Core Action Card (Bước 2)
 
 **Core job của người học:** Tôi muốn nắm bắt trước ý chính của bài học để khi lên lớp có thể nhanh chóng hiểu toàn bộ bài và mở rộng kiến thức đó vào thực tế.
