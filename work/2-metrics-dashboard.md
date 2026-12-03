@@ -86,12 +86,135 @@ Chặng 4 (pro user) và Sổ hiểu bài (chỉ 25–28 người) **bắt buộ
 | # | Ngã rẽ | Phương án chọn | Số | Phương án bỏ | Số | Vì sao chọn |
 |---|---|---|---|---|---|---|
 | N1 | Lọc tài khoản | Bỏ `dev` + `labcoach-k3` + `(không ghi)` (79 tài khoản) | 674 người hoạt động · 2.049 tin chat · 25 người viết sổ | Chỉ bỏ `dev` + `labcoach-k3`, giữ `(không ghi)` | 683 người hoạt động · 2.079 tin chat · 27 người viết sổ | `(không ghi)` không thuộc lớp nào, tạo lẻ ngoài đợt nhập lớp, hoạt động 1–2 ngày trùng mốc phát hành (17/11, Sổ hiểu bài): giống UAT. Bỏ nhầm thì mất 9 người (1,3%); giữ nhầm thì làm bẩn nhóm Sổ hiểu bài (2/27 = 7%). Không lọc: 686 · 2.213 · 28 |
-| N2 | Ai là người hoạt động, trong khoảng thời gian nào | | | | | |
-| N3 | Thế nào là xem hết (và một lượt xem là gì) | | | | | |
-| N4 | Ai dùng Sổ hiểu bài, mẫu số | | | | | |
-| N5 | Thế nào là quay lại | | | | | |
+| N2 | Ai là người hoạt động, trong khoảng thời gian nào | Có ≥1 dấu vết do người học tạo (02, 04, 05, 07, 08) trong **07/10–30/11**, khoảng mọi file chính đều có ghi | **588** người hoạt động · % dùng trợ giảng AI = 205/588 = **34,9%** | Có dấu vết ở bất kỳ file nào, toàn bộ 10/09–30/11 | **674** người · % dùng trợ giảng AI = 291/674 = **43,2%** | Phương án bỏ lấy chat từ 16/09 nhưng video mới ghi từ 06/10 và phiên app từ 25/09. Một người chat tháng 9 được tính "hoạt động" vì chat, nhưng không thể có video ở kỳ đó, nên mọi tỷ lệ chéo tính năng bị lệch. Ghép sai (chat mọi lúc / hoạt động từ 07/10) ra 49,5%. Cái giá: mất 86 người chỉ dùng trước 07/10 |
+| N3 | Thế nào là xem hết (và một lượt xem là gì) | Đơn vị **cặp người × video**; xem hết = các đoạn đã phát, **gộp đoạn trùng**, phủ **≥ 90%** độ dài video | 2.032/4.931 cặp = **41,2%** | (a) có sự kiện `video_ended`; (b) cộng thẳng các đoạn (tính trùng) ≥ 90%; (c) đơn vị là lượt mở | (a) **40,1%** · (b) **42,4%** · (c) **22,3%** lượt | `video_ended` sinh ra được bằng cách **tua tới cuối**: 61 cặp có `ended` mà chỉ phủ dưới 50%, trong đó 55 cặp có tua. Cộng thẳng thì 948 cặp (19%) vượt 100%, cao nhất 780%. Tính theo lượt mở thì phạt người xem nối nhiều lần |
+| N4 | Ai dùng Sổ hiểu bài, mẫu số | Người dùng = **viết ≥ 1 ý** (file 07). Mẫu số = **người hoạt động từ 17/11 thuộc lớp `AI20K Level 3-4`** (lớp duy nhất có sổ) | 25/308 = **8,1%** | Người dùng = mở tab sổ; mẫu số = toàn bộ người hoạt động A | mở sổ: 113/588 = **19,2%**. Ghép khác: viết/588 = 4,3%; viết/tổng tài khoản = 1,2%; mở/308 = 36,7% | Mở tab không chứng minh dùng: 88/113 người mở mà không viết ý nào. Sổ ra mắt 17/11 và chỉ lớp `AI20K Level 3-4` thấy, nên chia cho người hoạt động từ tháng 10 hay lớp khác là phạt tính năng vì người chưa từng được thấy nó |
+| N5 | Thế nào là quay lại | Đếm **số ngày có hoạt động** (≥ 1 dấu vết người học/ngày); quay lại = có hoạt động ở **tuần học** k ≥ 1 sau tuần đầu | ≥ 2 ngày: 398/588 = **67,7%** · cohort 09/11 quay lại tuần 1: **43,5%** | Đếm số phiên (`session_started`) | ≥ 2 phiên: 326/588 = **55,4%** · cohort 09/11 tuần 1: **25,3%** | Phiên app không phản ánh việc quay lại: 94 người có ≥ 2 ngày hoạt động nhưng chỉ ≤ 1 phiên (nhiều khả năng app giữ phiên cũ, quay lại không sinh `session_started`; data không xác nhận); 22 người có ≥ 2 phiên trong cùng một ngày; 16 người có hoạt động mà 0 phiên |
+
+### Chi tiết N4 · Ai là người dùng Sổ hiểu bài
+
+Script: [`scripts/03_n4_n5_rhythm.py`](scripts/03_n4_n5_rhythm.py)
+
+**Phát hiện:** cả **113/113** người mở sổ đều thuộc lớp `AI20K Level 3-4`. Không người nào ở `3A`, `3B`, `AI20K Level 2` có dấu vết sổ. Tính năng có thể chỉ được bật cho lớp này, hoặc chỉ lớp này còn học sau 17/11. Data không cho phân biệt hai khả năng.
+
+| Mẫu số | n | Mở sổ | Viết ≥ 1 ý | Viết lại sau nhận xét (nhờ nhận xét ≥ 2 lần) |
+|---|---:|---:|---:|---:|
+| Tổng tài khoản (sau N1) | 2.036 | 113 (5,6%) | 25 (1,2%) | 16 (0,8%) |
+| Người hoạt động A (07/10–30/11) | 588 | 113 (19,2%) | 25 (4,3%) | 16 (2,7%) |
+| Người hoạt động từ 17/11 | 314 | 113 (36,0%) | 25 (8,0%) | 16 (5,1%) |
+| **Người hoạt động từ 17/11, lớp `AI20K Level 3-4` (chọn)** | **308** | **113 (36,7%)** | **25 (8,1%)** | **16 (5,2%)** |
+
+Cùng tử số 25 người viết, tỷ lệ chạy từ **1,2% đến 8,1%** (gấp gần 7 lần) chỉ do đổi mẫu số. Dashboard ghi **phễu**: 308 thấy được sổ → 113 mở (36,7%) → 25 viết (22% người mở) → 16 viết lại sau nhận xét (64% người viết). Chỗ rơi lớn nhất là **từ mở sang viết**.
+
+### Chi tiết N5 · Thế nào là quay lại
+
+**Nhịp (từ Chặng 1):**
+- Nội dung ngày học N được mở chủ yếu trong 1–2 ngày sau lần mở sớm nhất (ví dụ ngày 6: sớm nhất 12/11, trung vị 13/11).
+- Người học hoạt động nhiều nhất vào T2 (437 người × ngày) và giảm dần tới CN (179).
+- Khoảng cách giữa hai ngày hoạt động liên tiếp có trung vị 1 ngày. 88% khoảng cách ≤ 7 ngày.
+
+Vì vậy nhịp đo là **tuần học**: không phải ai cũng vào mỗi ngày, nhưng người đang học thì vào ít nhất một lần mỗi tuần.
+
+| Cách đếm | ≥ 2 lần / 588 | Cohort tuần 09/11 (n = 352) quay lại tuần 1 |
+|---|---:|---:|
+| **Ngày có hoạt động (chọn)** | 398 (67,7%) | 153 (43,5%) |
+| Phiên app (`session_started`) | 326 (55,4%) | 89 (25,3%) |
+
+Đếm phiên cho số **thấp hơn 18 điểm %**. Giả thuyết: phiên được giữ khi người học quay lại, nên nhiều lần quay lại không sinh `session_started` (cần đội kỹ thuật xác nhận). Câu hỏi gợi mở "mở app một lần rồi để tab cả tuần" cũng thuộc dạng này: một phiên, nhiều ngày học.
+
+Đã kiểm thêm: không có lượt mở video nào có dấu vết kéo dài quá 24 giờ. Nghĩa là trình phát không ghi tiếp khi tab bị bỏ quên qua đêm, nên đếm theo ngày có dấu vết không bị thổi phồng bởi tab treo.
+
+**Retention tuần đầy đủ** (≥ 1 ngày hoạt động trong tuần k; cohort = tuần có dấu vết đầu tiên; [`clean/retention_weekly.csv`](clean/retention_weekly.csv)):
+
+| Cohort (tuần bắt đầu) | n | Tuần 1 | Tuần 2 | Tuần 3 |
+|---|---:|---:|---:|---:|
+| 12/10 (lớp `3A`, `3B`) | 72 | 15,3% | 5,6% | 4,2% |
+| 02/11 | 71 | 70,4% | 36,6% | 46,5% |
+| **09/11 (lớp `AI20K Level 3-4` chính)** | **352** | **43,5%** | **40,3%** | 15,9%* |
+| 16/11 | 24 | 50,0% | 16,7% | – |
+| 23/11 | 56 | 19,6% | – | – |
+
+\* Tuần 3 của cohort 09/11 là 30/11, chỉ có **1 ngày** data, nên chưa đủ kỳ. Không đọc như sụt giảm thật.
+
+### Chi tiết N2 · Ai là người hoạt động, trong khoảng nào
+
+Script: [`scripts/02_n2_n3.py`](scripts/02_n2_n3.py) · Kết quả: [`clean/active_learners.csv`](clean/active_learners.csv). Mọi số dưới đây đã qua bộ lọc N1 (2.036 tài khoản).
+
+**Ngày bắt đầu ghi thật của từng file** (đo từ data, khớp mô tả):
+
+| File | Ghi từ |
+|---|---|
+| 05 chat | 16/09 |
+| 02 phiên app | 25/09 |
+| 04 video | 06/10 |
+| 06 bạn học AI | 07/10 |
+| 08 Sổ hiểu bài | 17/11 (ngày ra mắt tính năng, không phải lỗ hổng ghi) |
+
+**Luật chọn:**
+- **Hoạt động** = có ít nhất một dấu vết do **người học chủ động tạo** (02, 04, 05, 07, 08) trong khoảng **07/10–30/11**.
+- **Không tính 06:** lời bạn học AI do hệ thống tự sinh khi video đang chạy, không phải hành động của người học. Kiểm lại thì không ai chỉ có dấu vết 06 mà không có gì khác, nên bỏ 06 không làm đổi số.
+
+| Phương án | Người hoạt động | % dùng trợ giảng AI (có ≥1 tin chat) |
+|---|---:|---:|
+| **A. Dấu vết người học, 07/10–30/11 (chọn)** | **588** | 205 / 588 = **34,9%** |
+| B. Bất kỳ file nào, 10/09–30/11 | 674 | 291 / 674 = 43,2% |
+| ❌ Ghép lệch kỳ: chat mọi lúc / hoạt động 07/10+ | – | 291 / 588 = 49,5% |
+| ❌ Chỉ tính người có phiên app (02), chat mọi lúc | 601 | 218 / 601 = 36,3% |
+
+**Phát hiện khi trả lời câu "người chỉ có chat mà không có phiên app thì sao?":**
+- Có **73/291 người chat** không có phiên app nào.
+- Cả 73 người đều chat **trước 25/09**, ngày file 02 bắt đầu ghi; chỉ 1 tin rơi vào 27/09.
+- Đây là **lỗ hổng ghi log**, không phải hành vi lạ.
+- Trong khoảng 07/10–30/11, **mọi người** có dấu vết ở 04, 05, 07, 08 đều có phiên app. Tập "có phiên app" (588) trùng hoàn toàn tập A.
+- Vì vậy trong khoảng chung, "hoạt động" theo phiên app hay theo mọi file đều ra cùng một kết quả. Khoảng thời gian mới là chỗ quyết định.
+
+**Vì sao chọn A dù mất 86 người:** mọi tỷ lệ chéo tính năng (dùng AI / hoạt động, xem hết / hoạt động) cần tử số và mẫu số **cùng kỳ**. Kỳ 16/09–06/10 không có dữ liệu video, nên ở kỳ đó một người "hoạt động" chỉ có thể là người chat, và tỷ lệ dùng AI bị đẩy lên. Nếu cần nói về người dùng từ tháng 9 (lớp `3A`, `3B` tạo tài khoản từ 10/09), ghi riêng: "674 người từng có dấu vết, trong đó 86 người chỉ hoạt động trước 07/10".
+
+### Chi tiết N3 · Thế nào là xem hết
+
+Script: [`scripts/02_n2_n3.py`](scripts/02_n2_n3.py) · Kết quả: [`clean/video_pairs.csv`](clean/video_pairs.csv)
+
+**Bước 1 · Một lượt xem là gì.** Có 9.628 lượt mở (`video_opened`), gộp thành 4.931 cặp người × video (bỏ 31 cặp thuộc video không có độ dài ở file 03). Chọn **cặp**: người học thường mở một video nhiều lần để xem nối, và câu hỏi của sếp là "người học có xem hết bài không", không phải "mỗi lần bấm mở có xem hết không".
+- Tính theo lượt mở: 22,3% lượt phủ ≥ 90%.
+- Tính theo cặp: 41,2%.
+- Tính theo lượt thì người xem nối hai lần bị đếm thành hai lượt "bỏ dở".
+
+**Bước 2 · Dùng sự kiện hay dùng phần đã phát.**
+
+| Luật | Cặp xem hết | % |
+|---|---:|---:|
+| R1 · có `video_ended` | 1.977 | 40,1% |
+| **R2 · phủ không trùng ≥ 90% (chọn)** | **2.032** | **41,2%** |
+| R2b · phủ không trùng ≥ 80% | 2.095 | 42,5% |
+| R2c · phủ không trùng ≥ 95% | 1.955 | 39,6% |
+| R3 · cộng thẳng (tính trùng) ≥ 90% | 2.090 | 42,4% |
+
+Hai luật R1 và R2 ra số gần nhau, nhưng **không cùng tập cặp**:
+- **97 cặp có `video_ended` nhưng phủ < 90%.** 61 cặp phủ dưới 50%, và 55/61 cặp có tua. Đọc log: người học tua liên tiếp vài bước (mỗi bước nhảy 20–80 giây) rồi để chạy đoạn cuối, hoặc tua thẳng tới ≥ 90% độ dài (28 cặp). Trình phát vẫn bắn `video_ended`. **Đây là cách sinh ra "xem tới cuối" mà không xem hết.**
+- **152 cặp phủ ≥ 90% nhưng không có `video_ended`:** dừng trước giây cuối, hoặc rời trang ngay trước khi hết.
+
+**Bước 3 · Đoạn trùng.**
+- Cộng thẳng: **948 cặp (19,2%) vượt 100%** độ dài video, cao nhất **780%**. Đây là người tua lại xem nhiều lần.
+- Gộp đoạn trùng: cao nhất đúng 100%.
+- R2 đo "**đã xem bao nhiêu phần** của video". Số giây phát cộng thẳng (R3) chỉ dùng cho câu "**xem lại** nhiều không", không dùng cho "xem hết".
+
+**Vì sao ngưỡng 90%:**
+- Từ 80% lên 95% số chỉ đổi 2,9 điểm (42,5% → 39,6%), nên kết luận không nhạy với ngưỡng.
+- 90% chừa chỗ cho phần cuối video thường là lời chào hoặc màn kết, và cho việc trình phát gửi đoạn cuối lệch vài giây.
+
+**Một mẫu số khác cần nói rõ:**
+- 1.996/4.931 cặp (40%) **mở video nhưng không phát giây nào**: mở rồi rời, hoặc trình phát chưa kịp gửi đoạn.
+- Nếu mẫu số chỉ gồm cặp đã phát ≥ 1 giây thì tỷ lệ xem hết là 2.032/2.935 = **69,2%**.
+- Dashboard dùng **41,2% (mọi cặp đã mở)** và ghi chú con số 69,2%.
+
+**Theo người học:** trong 584 người có mở video (sau N1, video có độ dài), **196 người (33,6%)** xem hết ít nhất 1 video theo R2. Theo R1 là 210 người (36,0%). R1 cao hơn 14 người, phù hợp với việc `video_ended` tính cả những cặp chỉ tua tới cuối.
 
 ## Kiểm tay 10 cặp người × video (Bước 4)
+
+Mẫu: 10 cặp chọn ngẫu nhiên (`seed = 20`) trong 4.931 cặp, gồm:
+- [`clean/handcheck_sample.csv`](clean/handcheck_sample.csv): kết luận của luật R2. Cột `ket_luan_tay`, `khop` để trống, nhóm điền.
+- [`clean/handcheck_events.csv`](clean/handcheck_events.csv): 58 dòng dấu vết của 10 cặp đó, để đọc tay.
+
 Khớp … / 10. Những trường hợp lệch và vì sao:
 
 ## Đối chiếu với AI (Bước 4)
