@@ -380,7 +380,7 @@ Nhóm đọc từng dòng dấu vết của 10 cặp (bản đã giấu kết qu
 
 ## Dashboard (Bước 5)
 
-**Ảnh dashboard:** [`dashboard/dashboard.png`](dashboard/dashboard.png) · **Nguồn:**
+**Ảnh dashboard:** [`dashboard/dashboard.png`](dashboard/dashboard.png) · **Nguồn:** [`dashboard/dashboard.xlsx`](dashboard/dashboard.xlsx), mỗi phần A / B / C một sheet, kèm biểu đồ Excel. Sinh bởi [`scripts/08_dashboard_xlsx.py`](scripts/08_dashboard_xlsx.py) từ cùng các bảng tổng hợp với ảnh PNG.
 - script [`scripts/07_dashboard.py`](scripts/07_dashboard.py) vẽ ảnh từ các bảng đã tổng hợp trong [`dashboard/data/`](dashboard/data/) và [`clean/metrics.json`](clean/metrics.json);
 - không có data gốc hay chữ người học;
 - chạy lại toàn bộ: `python work/scripts/01_filter_accounts.py` … `07_dashboard.py` theo thứ tự.
