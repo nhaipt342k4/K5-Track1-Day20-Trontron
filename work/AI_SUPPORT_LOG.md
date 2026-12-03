@@ -1,6 +1,6 @@
 # AI Support Log
 
-Công cụ chính: Claude Code (Claude Opus 5.5, `claude-opus-5-5`). Riêng phần đối chiếu ở Chặng 2 dùng Gemini, hỏi nguyên câu của đề.
+Công cụ chính: Claude Code (Claude Opus 5.5, `claude-opus-5-5`). Riêng phần đối chiếu ở Chặng 2 dùng Gemini (đã tắt Gemini Apps Activity để không dùng dữ liệu huấn luyện), hỏi nguyên câu của đề.
 
 | Chặng | Dùng AI để làm gì (công cụ, model) | AI sai, hời hợt hoặc bỏ sót ở đâu | Chúng tôi tự sửa hay tự quyết lại điều gì |
 |---|---|---|---|

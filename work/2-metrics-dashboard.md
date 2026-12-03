@@ -264,7 +264,7 @@ Nhóm đọc từng dòng dấu vết của 10 cặp (bản đã giấu kết qu
 ## Đối chiếu với AI (Bước 4)
 **Câu hỏi 1:** "Bao nhiêu % người học xem hết video?"
 
-- **Câu trả lời của AI (Gemini, dán nguyên):**
+- **Câu trả lời của AI (Gemini, đã tắt Gemini Apps Activity để không dùng dữ liệu huấn luyện; dán nguyên):**
 
   > Áp dụng quy tắc xem hết = tổng thời lượng các đoạn đã phát không trùng lặp ≥90% độ dài video (đối chiếu từ 04_video_events.csv, 03_videos.csv và 01_learners.csv), kết quả cụ thể theo từng góc nhìn như sau:
   >
