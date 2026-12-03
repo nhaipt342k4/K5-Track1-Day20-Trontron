@@ -2,26 +2,56 @@
 
 ## Bộ metric (Bước 1)
 
+Mọi metric tính trên người học đã lọc ở N1, khoảng 07/10–30/11 (N2), trừ khi ghi khác. Script: [`scripts/04_metrics.py`](scripts/04_metrics.py), số lưu ở [`clean/metrics.json`](clean/metrics.json).
+
+**Hai luật nền dùng ở nhiều metric:**
+- **Xem hết video:** cặp người × video có các đoạn đã phát, gộp đoạn trùng, phủ ≥ 90% độ dài (N3).
+- **Tin tự viết:** tin trong file 05 **không** bắt đầu bằng hai câu do app tự điền ("giải thích giúp mình đoạn này trong bài giảng:", "Vì sao mình chọn sai câu này?").
+
 | # | Metric | Định nghĩa | Tính từ file và cột nào | Output hay outcome | Vì sao chọn |
 |---|---|---|---|---|---|
-| 1 | | | | | |
+| 1 | **Activation 7 ngày** | % người học **xem hết ≥ 1 video** trong 7 ngày kể từ **ngày có dấu vết đầu tiên**. Mẫu: người có ngày đầu ≤ 23/11, để đủ 7 ngày quan sát | 04 `cac_doan_da_xem`, 03 `do_dai_giay`; ngày đầu từ 02, 04, 05, 07, 08 `thoi_diem_vn` | Outcome (gần) | Lần đầu nhận đủ một bài giảng. "Mở video" không phân biệt được ai: 98,7% người mở video trong 7 ngày đầu. Mốc là ngày có dấu vết đầu, vì ngày tạo tài khoản là ngày nhập lớp hàng loạt |
+| 2 | **North Star · Người có buổi học chủ động mỗi tuần** | Số (và %) người hoạt động trong tuần có ít nhất một **ngày học N** mà trong cùng tuần họ vừa **xem hết ≥ 1 video của ngày N**, vừa **tự tạo ý về ngày N** (tin tự viết cho trợ giảng hoặc bạn học AI, hoặc viết ý trong Sổ hiểu bài) | 04 + 03 (xem hết, `ngay_hoc`); 05 `cau_hoc_vien_viet`, `ngay_hoc`; 07 `ngay_hoc` | Outcome (gần nhất với "hiểu bài" mà log cho phép) | Ghép **nhận bài** (xem hết) với **xử lý bài** (tự nói, tự hỏi). Khó "gian": tăng số tin bấm nút hay mở video không làm tăng chỉ số này |
+| 3 | **Engagement · Video xem hết / người hoạt động** | Tổng cặp xem hết / số người hoạt động; kèm trung vị | 04, 03 | Output | Độ sâu của tính năng video. Trung bình cao có thể do vài người xem rất nhiều, nên đi kèm trung vị |
+| 4 | **Retention tuần** | Đủ 6 thành phần, xem bên dưới | 02, 04, 05, 07, 08 `thoi_diem_vn` | Outcome (thói quen) | Nhịp của Preclass là tuần học (Chặng 1) |
+| 5 | **Trợ giảng AI · % người tự viết cho AI** | Người có ≥ 1 tin tự viết / người hoạt động. Ghi kèm tỷ lệ tin bấm nút trên tổng tin | 05 `cau_hoc_vien_viet`, `ma_hv`, `thoi_diem_vn` | Output | Tách người thật sự mở lời với người chỉ bấm nút. Mức sâu của tin đo ở Chặng 3 (nhãn A) |
+| 6 | **Sổ hiểu bài · % viết ý, % viết lại sau nhận xét** | Người viết ≥ 1 ý / người hoạt động từ 17/11 thuộc lớp `AI20K Level 3-4` (N4). Viết lại = nhờ nhận xét ≥ 2 lần cho cùng một ý | 07 `ma_hv`, `so_lan_nho_nhan_xet`; 08 `su_kien` | Viết: output · **Viết lại sau nhận xét: outcome** | Viết lại sau khi Snoop chỉ chỗ sai là dấu hiệu người học **tự sửa hiểu biết**, đúng giá trị tính năng hứa hẹn |
+| 7 | **Canh chừng · Hỏi lại cùng câu** | % tin đang làm bài có `lan_hoi_thu_ve_cung_cau` ≥ 2 | 05 `lan_hoi_thu_ve_cung_cau` | Canh chừng | Nếu đẩy "dùng AI" lên mà AI trả lời không trúng, người học sẽ hỏi lại nhiều lần |
+| 8 | **Canh chừng · Xem hết giả** | % cặp có `video_ended` nhưng phủ < 90% (tua tới cuối) | 04 `su_kien`, `cac_doan_da_xem` | Canh chừng | Nếu đội được thưởng theo "xem hết", cách rẻ nhất là làm người học tua nhanh. Kèm độ trễ AI p90 (05 `do_tre_ms`) làm chỉ số chất lượng |
 
-**Activation:** sự kiện bắt đầu · sự kiện activation · khung thời gian
+**Activation:**
+- **Sự kiện bắt đầu:** ngày có dấu vết người học đầu tiên (từ 07/10).
+- **Sự kiện activation:** xem hết ≥ 1 video (phủ ≥ 90%).
+- **Khung thời gian:** 7 ngày.
+- **Kết quả:** **160/533 = 30,0%**. Nếu dùng "mở video lần đầu" thì là 98,7%, không phân biệt được ai.
 
 **Retention (6 thành phần):**
-1. Ai:
-2. Mốc bắt đầu:
-3. Hành vi tính là quay lại:
-4. Nhịp:
-5. Kỳ đo:
-6. Mẫu số:
+1. **Ai:** người học sau N1, có dấu vết người học từ 07/10 (588 người). Báo cáo chính cho cohort lớn nhất (tuần 09/11, 352 người).
+2. **Mốc bắt đầu:** tuần có dấu vết đầu tiên của người đó, không phải ngày tạo tài khoản.
+3. **Hành vi tính là quay lại:** có ≥ 1 ngày có dấu vết do người học tạo (phiên app, video, chat, sổ) trong tuần đó (N5: đếm ngày, không đếm phiên).
+4. **Nhịp:** tuần học (thứ Hai – Chủ nhật).
+5. **Kỳ đo:** tuần 1 và tuần 2 sau tuần bắt đầu. Tuần 3 của cohort 09/11 chỉ có 1 ngày data, không dùng.
+6. **Mẫu số:** toàn bộ người trong cohort (người có dấu vết ở tuần 0).
+- **Kết quả cohort 09/11:** tuần 1 = **43,5%**, tuần 2 = **40,3%**.
 
-**North Star:**  · **Chỉ báo sớm:**  · **Chỉ số canh chừng:**
+**North Star:** người có buổi học chủ động mỗi tuần (metric 2):
+- tuần 09/11: 49/402 = 12,2%;
+- tuần 16/11: 43/203 = 21,2%;
+- tuần 23/11: 22/245 = 9,0%.
+
+**Chỉ báo sớm:** % người **tự viết ≥ 1 tin** trong tuần đầu tiên. Người làm vậy quay lại tuần sau nhiều hơn (giả thuyết 1).
+
+**Chỉ số canh chừng:**
+- hỏi lại cùng câu: **11,9%** (mẫu 219 tin có ghi lần hỏi);
+- xem hết giả: **97/1.977 = 4,9%** cặp có `video_ended`;
+- độ trễ AI: p50 2,4 giây, p90 4,7 giây.
 
 ## Ba giả thuyết
-1. Người học … thì … nhiều hơn, vì ….
-2.
-3.
+1. **H1 · Chủ động với AI → quay lại:** người học **tự viết ≥ 1 tin** cho AI trong tuần đầu thì **quay lại tuần sau** nhiều hơn người không tự viết, vì việc tự đặt câu hỏi cho thấy họ đang thật sự xử lý bài chứ không chỉ mở app.
+2. **H2 · Viết sổ → học tiếp nhiều hơn:** người học **viết ý trong Sổ hiểu bài** thì **xem hết nhiều video hơn** sau 17/11 so với người chỉ mở sổ hoặc không mở, vì viết lại bằng lời mình giúp họ thấy chỗ chưa hiểu và quay lại bài giảng.
+3. **H3 · Chỗ hỏi AI là chỗ khó:** tin tự viết cho AI **dồn vào cùng đoạn video** nơi người học **bỏ dở nhiều nhất**, vì đó là đoạn khó; trợ giảng AI đang (hoặc nên) đỡ đúng chỗ đó.
+
+Kết quả kiểm: xem mục "Ba insight" ở cuối file.
 
 ## Lọc tài khoản (Bước 2)
 Lọc những nhóm nào, dựa vào cột hay hành vi nào, bao nhiêu tài khoản, các số chính đổi bao nhiêu:
