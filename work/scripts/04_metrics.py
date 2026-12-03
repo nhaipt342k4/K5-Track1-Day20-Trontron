@@ -90,12 +90,20 @@ comp["t_xem_het"] = pd.to_datetime(comp["t_xem_het"])
 
 # ------------------------------------------------------------------ chat: tự viết vs bấm nút
 ch = chat[chat["ma_hv"].isin(keep)].copy()
-ch["bam_nut"] = ch["cau_hoc_vien_viet"].fillna("").str.startswith(BTN)
+txt = ch["cau_hoc_vien_viet"].fillna("")
+# Luật bấm nút (giống nhãn bam_nut ở Chặng 3): tiền tố do app tự điền, HOẶC chép nguyên một câu gợi ý
+# trên slide (câu từng xuất hiện sau tiền tố nút bôi đen) mà không có tiền tố.
+_norm = lambda s: s.strip().strip('"“”').strip().lower()
+_all = chat["cau_hoc_vien_viet"].fillna("")
+_quoted = {_norm(t[len(BTN[0]):]) for t in _all if t.startswith(BTN[0])}
+ch["chep_goi_y"] = [(not t.startswith(BTN)) and _norm(t) in _quoted for t in txt]
+ch["bam_nut"] = txt.str.startswith(BTN) | ch["chep_goi_y"]
 chA = ch[(ch["t"] >= START) & ch["ma_hv"].isin(A)]
 self_ = chA[~chA["bam_nut"]]
 M["chat_tin_07_10"] = int(len(chA))
 M["chat_tin_bam_nut"] = int(chA["bam_nut"].sum())
 M["chat_pct_bam_nut"] = round(100 * chA["bam_nut"].mean(), 1)
+M["chat_tin_chep_goi_y"] = int(chA["chep_goi_y"].sum())
 M["ai_nguoi_co_tin_bat_ky"] = int(chA["ma_hv"].nunique())
 M["ai_nguoi_co_tin_tu_viet"] = int(self_["ma_hv"].nunique())
 M["ai_pct_tu_viet_tren_A"] = round(100 * M["ai_nguoi_co_tin_tu_viet"] / len(A), 1)

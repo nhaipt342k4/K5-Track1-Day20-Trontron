@@ -1,12 +1,13 @@
 {
  "chat_tin_07_10": 1636,
- "chat_tin_bam_nut": 526,
- "chat_pct_bam_nut": 32.2,
+ "chat_tin_bam_nut": 655,
+ "chat_pct_bam_nut": 40.0,
+ "chat_tin_chep_goi_y": 129,
  "ai_nguoi_co_tin_bat_ky": 205,
- "ai_nguoi_co_tin_tu_viet": 175,
- "ai_pct_tu_viet_tren_A": 29.8,
+ "ai_nguoi_co_tin_tu_viet": 168,
+ "ai_pct_tu_viet_tren_A": 28.6,
  "ai_pct_bat_ky_tren_A": 34.9,
- "ai_nguoi_chi_bam_nut": 30,
+ "ai_nguoi_chi_bam_nut": 37,
  "ai_tra_loi_ban_hoc_AI_nguoi": 40,
  "activation_mau": 533,
  "activation_n": 160,
@@ -20,23 +21,23 @@
  "north_star_tuan": {
   "09/11": {
    "nguoi_hoat_dong_tuan": 402,
-   "nguoi_co_buoi_hoc_chu_dong": 49,
-   "pct": 12.2
+   "nguoi_co_buoi_hoc_chu_dong": 47,
+   "pct": 11.7
   },
   "16/11": {
    "nguoi_hoat_dong_tuan": 203,
-   "nguoi_co_buoi_hoc_chu_dong": 43,
-   "pct": 21.2
+   "nguoi_co_buoi_hoc_chu_dong": 38,
+   "pct": 18.7
   },
   "23/11": {
    "nguoi_hoat_dong_tuan": 245,
-   "nguoi_co_buoi_hoc_chu_dong": 22,
-   "pct": 9.0
+   "nguoi_co_buoi_hoc_chu_dong": 20,
+   "pct": 8.2
   }
  },
- "north_star_tong_nguoi": 99,
- "north_star_pct_tren_A": 16.8,
- "ns_chi_tu_tao_y_nguoi": 178,
+ "north_star_tong_nguoi": 92,
+ "north_star_pct_tren_A": 15.6,
+ "ns_chi_tu_tao_y_nguoi": 173,
  "retention_cohort_0911": {
   "n": 352,
   "tuan1": 43.5,
@@ -58,24 +59,24 @@
  "ended_tong": 1977,
  "H1": {
   "tu_viet_tuan0": {
-   "n": 76,
-   "quay_lai": 46,
-   "pct": 60.5
+   "n": 74,
+   "quay_lai": 44,
+   "pct": 59.5
   },
   "khong_tu_viet_tuan0": {
-   "n": 276,
-   "quay_lai": 107,
-   "pct": 38.8
+   "n": 278,
+   "quay_lai": 109,
+   "pct": 39.2
   },
   "xem_het_va_tu_viet": {
-   "n": 49,
-   "quay_lai": 37,
-   "pct": 75.5
+   "n": 47,
+   "quay_lai": 35,
+   "pct": 74.5
   },
   "xem_het_khong_tu_viet": {
-   "n": 54,
-   "quay_lai": 38,
-   "pct": 70.4
+   "n": 56,
+   "quay_lai": 40,
+   "pct": 71.4
   }
  },
  "H2": {
@@ -125,11 +126,11 @@
   "100": 67.3
  },
  "H3_tin_tu_viet_theo_phan_nam_pct": [
-  34.2,
-  9.9,
+  40.3,
+  11.7,
   14.8,
-  8.4,
-  32.7
+  9.6,
+  23.7
  ],
  "H3_roi_theo_phan_nam_diem": [
   12.4,

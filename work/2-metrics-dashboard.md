@@ -11,7 +11,7 @@ Mọi metric tính trên người học đã lọc ở N1, khoảng 07/10–30/1
 | # | Metric | Định nghĩa | Tính từ file và cột nào | Output hay outcome | Vì sao chọn |
 |---|---|---|---|---|---|
 | 1 | **Activation 7 ngày** | % người học **xem hết ≥ 1 video** trong 7 ngày kể từ **ngày có dấu vết đầu tiên**. Mẫu: người có ngày đầu ≤ 23/11, để đủ 7 ngày quan sát | 04 `cac_doan_da_xem`, 03 `do_dai_giay`; ngày đầu từ 02, 04, 05, 07, 08 `thoi_diem_vn` | Outcome (gần) | Lần đầu nhận đủ một bài giảng. "Mở video" không phân biệt được ai: 98,7% người mở video trong 7 ngày đầu. Mốc là ngày có dấu vết đầu, vì ngày tạo tài khoản là ngày nhập lớp hàng loạt |
-| 2 | **North Star · Người có buổi học chủ động mỗi tuần** | Số (và %) người hoạt động trong tuần có ít nhất một **ngày học N** mà trong cùng tuần họ vừa **xem hết ≥ 1 video của ngày N**, vừa **tự tạo ý về ngày N** (tin tự viết cho trợ giảng hoặc bạn học AI, hoặc viết ý trong Sổ hiểu bài) | 04 + 03 (xem hết, `ngay_hoc`); 05 `cau_hoc_vien_viet`, `ngay_hoc`; 07 `ngay_hoc` | Outcome (gần nhất với "hiểu bài" mà log cho phép) | Ghép **nhận bài** (xem hết) với **xử lý bài** (tự nói, tự hỏi). Khó "gian": tăng số tin bấm nút hay mở video không làm tăng chỉ số này |
+| 2 | **North Star · Người có buổi học chủ động mỗi tuần** | Số (và %) người hoạt động trong tuần có ít nhất một **ngày học N** mà trong cùng tuần họ vừa **xem hết ≥ 1 video của ngày N**, vừa **tự tạo ý về ngày N** (tin tự viết cho trợ giảng hoặc bạn học AI, không tính tin bấm nút hay chép câu gợi ý; hoặc viết ý trong Sổ hiểu bài) | 04 + 03 (xem hết, `ngay_hoc`); 05 `cau_hoc_vien_viet`, `ngay_hoc`; 07 `ngay_hoc` | Outcome (gần nhất với "hiểu bài" mà log cho phép) | Ghép **nhận bài** (xem hết) với **xử lý bài** (tự nói, tự hỏi). Khó "gian": tăng số tin bấm nút hay mở video không làm tăng chỉ số này |
 | 3 | **Engagement · Video xem hết / người hoạt động** | Tổng cặp xem hết / số người hoạt động; kèm trung vị | 04, 03 | Output | Độ sâu của tính năng video. Trung bình cao có thể do vài người xem rất nhiều, nên đi kèm trung vị |
 | 4 | **Retention tuần** | Đủ 6 thành phần, xem bên dưới | 02, 04, 05, 07, 08 `thoi_diem_vn` | Outcome (thói quen) | Nhịp của Preclass là tuần học (Chặng 1) |
 | 5 | **Trợ giảng AI · % người tự viết cho AI** | Người có ≥ 1 tin tự viết / người hoạt động. Ghi kèm tỷ lệ tin bấm nút trên tổng tin | 05 `cau_hoc_vien_viet`, `ma_hv`, `thoi_diem_vn` | Output | Tách người thật sự mở lời với người chỉ bấm nút. Mức sâu của tin đo ở Chặng 3 (nhãn A) |
@@ -35,9 +35,11 @@ Mọi metric tính trên người học đã lọc ở N1, khoảng 07/10–30/1
 - **Kết quả cohort 09/11:** tuần 1 = **43,5%**, tuần 2 = **40,3%**.
 
 **North Star:** người có buổi học chủ động mỗi tuần (metric 2):
-- tuần 09/11: 49/402 = 12,2%;
-- tuần 16/11: 43/203 = 21,2%;
-- tuần 23/11: 22/245 = 9,0%.
+- tuần 09/11: 47/402 = 11,7%;
+- tuần 16/11: 38/203 = 18,7%;
+- tuần 23/11: 20/245 = 8,2%.
+
+> **Cập nhật sau Chặng 3:** luật "tin tự viết" nay bỏ thêm **129 tin chép nguyên câu gợi ý trên slide** (nhãn `bam_nut`, luật 10). Số tin bấm nút từ 07/10 tăng từ 526 lên 655 (40,0% tin). Người tự viết cho AI giảm từ 175 xuống 168 (28,6% người hoạt động). North Star trước khi sửa là 49 · 43 · 22 người mỗi tuần.
 
 **Chỉ báo sớm:** % người **tự viết ≥ 1 tin** trong tuần đầu tiên. Người làm vậy quay lại tuần sau nhiều hơn (giả thuyết 1).
 
