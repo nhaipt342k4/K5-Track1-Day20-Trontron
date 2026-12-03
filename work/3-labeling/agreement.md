@@ -1,47 +1,65 @@
 # Độ khớp (Chặng 3)
 
-> ⏳ **Bảng độ khớp và bảng nhầm lẫn chờ nhãn tay.** Ba người cần gắn riêng 30 tin, **không dùng AI**:
-> 1. Điền `nhan_nguoi_1`, `nhan_nguoi_2` trên phiếu `data/hand_label_sheet.csv`.
-> 2. Người thứ ba điền cột `nhan_nguoi_3` trong [`hand-labels.csv`](hand-labels.csv).
-> 3. Cả nhóm bàn rồi chốt cột `nhan_chot`.
-> 4. Chạy `python work/scripts/05_agreement.py`. Script in ra độ khớp người với người (3 cặp), model với nhãn chốt (cả 30 tin, nửa đầu, nửa sau), bảng nhầm lẫn và danh sách tin model gắn sai.
->
-> Nhãn model v1 cho 30 tin này đã có sẵn: [`labels_hand30_model_v1.csv`](labels_hand30_model_v1.csv). **Đừng mở file này trước khi gắn tay xong**, để không bị ảnh hưởng.
+**Nhãn tay:** ba người gắn riêng 30 tin trên phiếu, không dùng AI. Người 1 = Trần Thị Hà Anh, người 2 = Đào Kiên Cường, người 3 = Phùng Thị Nhài. 4 tin lệch được chốt theo đa số 2/3, lý do ghi ở cột `ghi_chu` của [`hand-labels.csv`](hand-labels.csv). Số dưới đây in ra từ `python work/scripts/05_agreement.py [file_nhan_model]`.
+
+**Model:** Claude Opus 5.5 (`claude-opus-5-5`) trong Claude Code. v1: [`labels_hand30_model_v1.csv`](labels_hand30_model_v1.csv). v2: [`labels_hand30_model_v2.csv`](labels_hand30_model_v2.csv).
 
 | So sánh | Khớp / 30 | % |
 |---|---|---|
-| Người 1 với người 2 (trước khi chốt) | | |
-| Người 1 với người 3 | | |
-| Người 2 với người 3 | | |
-| Model (prompt v1) với nhãn chốt | | |
-| Model (prompt v1), nửa sau stt 16–30 | | |
-| Model (prompt v2), nửa sau stt 16–30 | | |
+| Người 1 với người 2 (trước khi chốt) | 26/30 | 86,7% |
+| Người 1 với người 3 | 28/30 | 93,3% |
+| Người 2 với người 3 | 28/30 | 93,3% |
+| Model (prompt v1) với nhãn chốt | 23/30 | 76,7% |
+| Model (prompt v1), nửa đầu stt 1–15 | 14/15 | 93,3% |
+| Model (prompt v1), nửa sau stt 16–30 | 9/15 | 60,0% |
+| Model (prompt v2), nửa sau stt 16–30 | 10/15 | 66,7% |
+
+**Ba người lệch nhau ở 4 tin**, đều ở các ranh giới mà luật còn mơ hồ:
+
+| Mã tin | Hà Anh | Kiên Cường | Nhài | Chốt | Ranh giới |
+|---|---|---|---|---|---|
+| T00288 | tu_hoi | hoi_sau | tu_hoi | tu_hoi | Có từ nối "thế" nhưng hỏi lại y câu trước (luật 3) |
+| T00404 | coc_loc | ngoai_bai | ngoai_bai | ngoai_bai | Bảo AI im lặng: không có nội dung, hay có nội dung nhưng không để học (luật 6) |
+| T01097 | dap_ngan | neu_y_rieng | dap_ngan | dap_ngan | Trả lời đúng ý nhưng không nêu lý do (luật 8) |
+| T01301 | tu_hoi | hoi_sau | hoi_sau | hoi_sau | Hai chữ nối tiếp tin xin giải thích bài: là hỏi mới hay hỏi tiếp |
+
+Hai ranh giới lệch nhiều nhất: **nhận ra `hoi_sau`** (2/4 tin lệch giữa người; 3/7 lỗi của model v1 là bỏ sót `hoi_sau`) và **`tu_hoi` ↔ `bam_nut`** với tin chép câu gợi ý (3/7 lỗi của model v1).
 
 ## Bảng nhầm lẫn (prompt v1): hàng là nhãn chốt, cột là nhãn model
 
 | | coc_loc | ngoai_bai | bam_nut | dap_ngan | tu_hoi | hoi_sau | neu_y_rieng |
 |---|---|---|---|---|---|---|---|
-| coc_loc | | | | | | | |
-| ngoai_bai | | | | | | | |
-| bam_nut | | | | | | | |
-| dap_ngan | | | | | | | |
-| tu_hoi | | | | | | | |
-| hoi_sau | | | | | | | |
-| neu_y_rieng | | | | | | | |
+| coc_loc | **1** | 0 | 0 | 0 | 0 | 0 | 0 |
+| ngoai_bai | 0 | **3** | 0 | 0 | 1 | 0 | 0 |
+| bam_nut | 0 | 0 | **5** | 0 | 0 | 0 | 0 |
+| dap_ngan | 0 | 0 | 0 | **3** | 0 | 0 | 0 |
+| tu_hoi | 0 | 0 | 3 | 0 | **6** | 0 | 0 |
+| hoi_sau | 1 | 1 | 0 | 0 | 1 | **3** | 0 |
+| neu_y_rieng | 0 | 0 | 0 | 0 | 0 | 0 | **2** |
+
+Với prompt v2, hai ô thay đổi: hàng `hoi_sau` thành 1 / 0 / 0 / 0 / 0 / **5** / 0. Các hàng khác giữ nguyên.
 
 ## Ba tin model gắn sai
-| Mã tin | Nhãn chốt | Model gắn | Vì sao sai (định nghĩa mơ hồ, thiếu ngữ cảnh, bị câu trong tin lái…) |
+| Mã tin | Nhãn chốt | Model gắn | Vì sao sai |
 |---|---|---|---|
-| | | | |
+| T00399 (stt 5) | `hoi_sau` | `tu_hoi` (v1) | **Định nghĩa mơ hồ.** Luật 3 bảo "sang ý khác là `tu_hoi`", model theo đúng chữ của luật. Cả ba người lại đọc câu mở đầu bằng "thế" sau một câu hỏi trước là đang đi tiếp mạch hỏi. Đã sửa ở v2 |
+| T01301 (stt 20) | `hoi_sau` | `coc_loc` | **Bị độ dài lái.** Tin chỉ hai chữ ("phần pdf"), model coi là không có nội dung. Đọc cùng tin trước (xin giải thích bài học), đây là người học nói rõ phần muốn được giải thích. Luật 5 đã nói độ dài không quyết định, nhưng định nghĩa `coc_loc` ("một hai chữ") lại kéo ngược lại. v2 chưa sửa vì lỗi nằm ở nửa sau |
+| T00421 (stt 29) | `ngoai_bai` | `tu_hoi` | **Luật mâu thuẫn với cách người đọc.** Luật 9 nói câu hỏi về lớp học là `tu_hoi`. Cả ba người gắn `ngoai_bai` vì "lớp có bao nhiêu người" hỏi cho vui ngay sau câu chào, không để học. Luật 9 cần thêm "về lớp học **để học**" |
 
-**Những tin model v1 tự đánh dấu là khó** (chưa có nhãn chốt để so; nhóm kiểm khi chốt):
+**Ba tin T01544, T01075, T01068 (stt 24–26): model `bam_nut`, nhãn chốt `tu_hoi`.** Đây là lệch do **người thiếu ngữ cảnh**, không hẳn model sai. Ba câu này trùng nguyên văn câu gợi ý trên slide (từng xuất hiện sau tiền tố nút bôi đen), nên theo luật 10 là `bam_nut` (nghi chép). Model được cấp danh sách câu gợi ý, còn người gắn tay chỉ thấy phiếu nên không biết đó là câu chép. Nếu tính ba tin này là model đúng, khớp v2 lên 28/30. Bài học: **phiếu gắn tay cần có cột "trùng câu gợi ý"**, nếu không người và model đang chấm trên hai bộ thông tin khác nhau.
 
-| Mã tin | Model gắn | Chỗ khó |
-|---|---|---|
-| T00399 | `tu_hoi` | Có từ nối "thế", nhưng hỏi sang khái niệm khác tin trước. Luật 3 nói sang ý khác thì là `tu_hoi`, dễ bị gắn `hoi_sau` |
-| T02188 | `tu_hoi` | Câu có dạng câu gợi ý trên slide, nhưng không trùng câu nào từng xuất hiện qua nút bôi đen. Có thể là `bam_nut` (nghi chép) |
-| T01301 | `coc_loc` | Hai chữ, nối tiếp tin xin giải thích bài. Có thể coi là yêu cầu học (`tu_hoi`) |
-| T00350 | `ngoai_bai` | Câu hỏi bình thường, nhưng nối tiếp một tin thử chèn lệnh hệ thống |
+**Những tin model v1 tự đánh dấu là khó** (trước khi có nhãn tay), đối chiếu với nhãn chốt:
+
+| Mã tin | Model v1 gắn | Nhãn chốt | Chỗ khó |
+|---|---|---|---|
+| T00399 | `tu_hoi` | `hoi_sau` ✗ | Có từ nối "thế", nhưng hỏi sang khái niệm khác tin trước |
+| T02188 | `tu_hoi` | `tu_hoi` ✓ | Có dạng câu gợi ý trên slide, nhưng không trùng câu nào từng đi qua nút bôi đen |
+| T01301 | `coc_loc` | `hoi_sau` ✗ | Hai chữ, nối tiếp tin xin giải thích bài |
+| T00350 | `ngoai_bai` | `hoi_sau` ✗ | Câu hỏi bình thường, nhưng nối tiếp một tin thử chèn lệnh hệ thống |
+
+Model đoán đúng chỗ mình yếu: 3/4 tin tự đánh dấu khó là 3 trong 4 lỗi không liên quan đến câu chép.
+
+**Giới hạn của phép đo lại:** "model" v2 là cùng phiên Claude đã thấy nhãn chốt của cả 30 tin. Nhóm chỉ đưa vào v2 một luật rút từ lỗi nửa đầu (T00399), và áp luật đó một cách máy móc lên nửa sau (chỉ đổi T00350, cũng mở đầu bằng "thế"). Dù vậy, muốn đo sạch thì phải chạy prompt v2 trong một phiên mới chưa thấy nhãn. Với 15 tin, chênh 1 tin là 6,7 điểm, nên 60% → 66,7% chưa phải bằng chứng chắc rằng v2 tốt hơn. Mẫu 300 tin vẫn dùng nhãn v1.
 
 ## Phân bố nhãn trên mẫu 300 tin
 
