@@ -247,7 +247,19 @@ Mẫu: 10 cặp chọn ngẫu nhiên (`seed = 20`) trong 4.931 cặp, gồm:
 - [`clean/handcheck_sample.csv`](clean/handcheck_sample.csv): kết luận của luật R2. Cột `ket_luan_tay`, `khop` để trống, nhóm điền.
 - [`clean/handcheck_events.csv`](clean/handcheck_events.csv): 58 dòng dấu vết của 10 cặp đó, để đọc tay.
 
-Khớp … / 10. Những trường hợp lệch và vì sao:
+Nhóm đọc từng dòng dấu vết của 10 cặp (bản đã giấu kết quả của luật), tự cộng đoạn đã phát (đoạn xem lại chỉ tính một lần) và kết luận "xem hết" khi phủ ≥ 90% độ dài.
+
+**Khớp 10 / 10** với luật R2. Không có trường hợp lệch.
+
+| Kết luận tay | Số cặp | Ghi chú |
+|---|---:|---|
+| Xem hết | 6 | 2 cặp nếu cộng thẳng các đoạn sẽ ra trên 100% (129%, 143%): phải gộp đoạn xem lại |
+| Chưa xem hết | 4 | Cả 4 chỉ có `video_opened`, không phát giây nào |
+
+**Điều kiểm tay cho thấy:**
+- **Cặp khó nhất là HVFAD227.** Lần 1 tua bỏ hai đoạn nhưng vẫn có `video_ended`. Lần 2, hai ngày sau, phát lại 82.7–190.9 và bù được một đoạn. Gộp lại phủ 178.1/190.9 = 93,3%, vừa qua ngưỡng 90%. Nếu chỉ nhìn lần 1, kết luận sẽ phụ thuộc vào việc tính theo lượt mở hay theo cặp (ngã rẽ N3).
+- **Giới hạn của mẫu:** 4/10 cặp là mở mà không phát, quá dễ phán. Mẫu không có cặp nào có `video_ended` nhờ tua tới cuối (61 cặp trong 4.931), nên 10/10 chưa kiểm được đúng chỗ luật R2 khác luật dựa vào `video_ended`.
+- **"Đã phát" không phải "đã nhìn":** ở HVEB835D, nhiều đoạn được phát khi người học đã chuyển tab (`hidden`). Luật R2 vẫn tính là xem.
 
 ## Đối chiếu với AI (Bước 4)
 **Câu hỏi 1:** "Bao nhiêu % người học xem hết video?"
