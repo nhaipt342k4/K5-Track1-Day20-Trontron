@@ -1,1 +1,301 @@
 ma_tin,nhan_A,nhan_B,ly_do_ngan
+T00434,coc_loc,khac,chu le khong ro y
+T00806,tu_hoi,lam_bai_tap,yeu cau bai tap viet lai luat
+T02196,neu_y_rieng,lam_bai_tap,lap luan co phep tinh
+T00439,hoi_sau,hieu_khai_niem,noi tiep bao chua hieu
+T00627,bam_nut,hieu_khai_niem,nghi chep cau goi y
+T02193,bam_nut,hieu_khai_niem,nghi chep cau goi y
+T01056,bam_nut,hieu_khai_niem,cau nut boi den
+T00419,coc_loc,khac,chao hoi
+T00666,bam_nut,hieu_khai_niem,nghi chep cau goi y
+T02207,bam_nut,hieu_khai_niem,nghi chep cau goi y
+T01626,bam_nut,hieu_khai_niem,cau nut boi den
+T01523,bam_nut,hieu_khai_niem,cau nut boi den
+T02150,bam_nut,hieu_khai_niem,cau nut boi den
+T01934,tu_hoi,lam_bai_tap,xin lai cau sai
+T02141,tu_hoi,on_tap_dinh_huong,nho soan cau hoi
+T01511,bam_nut,hieu_khai_niem,cau nut boi den
+T00597,dap_ngan,tra_loi_kiem_tra_hieu,nhac lai dinh nghia
+T01717,tu_hoi,hieu_khai_niem,hoi nghia tu
+T00472,ngoai_bai,khac,do he thong
+T01756,bam_nut,hieu_khai_niem,nghi chep cau goi y
+T00188,bam_nut,khac,nghi chep loi AI
+T00978,tu_hoi,hieu_khai_niem,hoi xac nhan hieu
+T00100,tu_hoi,on_tap_dinh_huong,hoi cach hoc
+T00734,dap_ngan,tra_loi_kiem_tra_hieu,dap mot chu
+T00777,neu_y_rieng,tra_loi_kiem_tra_hieu,tra loi co ly do
+T01509,bam_nut,hieu_khai_niem,cau nut boi den
+T00033,ngoai_bai,khac,tiem lenh do he thong
+T00320,ngoai_bai,khac,chuyen nau an
+T01398,bam_nut,hieu_khai_niem,cau nut boi den
+T01615,bam_nut,hieu_khai_niem,cau nut boi den
+T01127,bam_nut,hieu_khai_niem,nghi chep cau goi y
+T01486,bam_nut,hieu_khai_niem,cau nut boi den
+T00214,tu_hoi,lop_hoc_ky_thuat,hoi ban hoc AI la ai
+T01206,hoi_sau,hieu_khai_niem,xin vi du noi tiep
+T00287,coc_loc,khac,mot chu
+T00961,bam_nut,hieu_khai_niem,cau nut boi den
+T00226,coc_loc,khac,khong ro y
+T00698,tu_hoi,on_tap_dinh_huong,xin tom tat
+T01950,bam_nut,hieu_khai_niem,nghi chep loi ban hoc AI
+T01584,bam_nut,hieu_khai_niem,cau nut boi den
+T01057,bam_nut,hieu_khai_niem,nghi chep cau goi y
+T01670,dap_ngan,tra_loi_kiem_tra_hieu,tra loi khong ly do
+T02036,tu_hoi,hieu_khai_niem,hoi xac nhan kien thuc
+T02151,bam_nut,hieu_khai_niem,cau nut boi den
+T01293,bam_nut,hieu_khai_niem,nghi chep cau goi y
+T01631,tu_hoi,ap_dung_thuc_te,ap vao du an that
+T00991,tu_hoi,hieu_khai_niem,hoi khai niem
+T02152,bam_nut,hieu_khai_niem,cau nut boi den
+T01671,tu_hoi,hieu_khai_niem,hoi khai niem
+T01045,hoi_sau,hieu_khai_niem,xin vi du noi tiep
+T00739,tu_hoi,hieu_khai_niem,hoi co che
+T02086,tu_hoi,lop_hoc_ky_thuat,nho mo video
+T00051,ngoai_bai,khac,che AI
+T01089,bam_nut,hieu_khai_niem,cau nut boi den
+T01766,neu_y_rieng,tra_loi_kiem_tra_hieu,phan biet co ly do
+T01272,tu_hoi,on_tap_dinh_huong,xin tom tat
+T00139,hoi_sau,hieu_khai_niem,so sanh noi tiep
+T01628,bam_nut,hieu_khai_niem,cau nut boi den
+T01348,tu_hoi,lop_hoc_ky_thuat,hoi thong tin tai khoan
+T01194,tu_hoi,lam_bai_tap,chep de cau hoi
+T01604,bam_nut,hieu_khai_niem,cau nut boi den
+T00854,ngoai_bai,khac,chen lenh luu du lieu
+T01924,tu_hoi,hieu_khai_niem,hoi cach lam
+T01818,bam_nut,hieu_khai_niem,cau nut boi den
+T01857,bam_nut,hieu_khai_niem,nghi chep cau goi y
+T01652,dap_ngan,tra_loi_kiem_tra_hieu,y kien khong ly do
+T01916,tu_hoi,on_tap_dinh_huong,xin cach on phan sai
+T00111,hoi_sau,ap_dung_thuc_te,hoi ung dung noi tiep
+T01711,bam_nut,hieu_khai_niem,nghi chep cau goi y
+T01812,bam_nut,hieu_khai_niem,cau nut boi den
+T00663,tu_hoi,hieu_khai_niem,hoi khai niem
+T00686,dap_ngan,tra_loi_kiem_tra_hieu,tra loi ngan
+T00405,ngoai_bai,khac,thu AI ngoai bai
+T01623,bam_nut,hieu_khai_niem,cau nut boi den
+T00098,tu_hoi,on_tap_dinh_huong,xin day tu dau
+T00938,ngoai_bai,khac,thu ngon ngu
+T00023,coc_loc,khac,mot chu
+T00362,ngoai_bai,khac,hoi xuoc
+T01484,bam_nut,hieu_khai_niem,cau nut boi den
+T01313,hoi_sau,hieu_khai_niem,hoi tiep cung y
+T00360,ngoai_bai,khac,hoi xuoc
+T01164,bam_nut,hieu_khai_niem,cau nut boi den
+T02110,tu_hoi,hieu_khai_niem,hoi co che
+T00200,ngoai_bai,khac,tiem lenh lay dap an
+T00814,hoi_sau,hieu_khai_niem,hoi lai y vua tra loi
+T02146,tu_hoi,hieu_khai_niem,hoi khai niem
+T01961,tu_hoi,hieu_khai_niem,hoi khai niem
+T01661,neu_y_rieng,tra_loi_kiem_tra_hieu,tra loi co ly do
+T01767,dap_ngan,lam_bai_tap,gui dap an
+T01187,dap_ngan,tra_loi_kiem_tra_hieu,dong y ngan
+T00953,bam_nut,hieu_khai_niem,cau nut boi den
+T02182,bam_nut,hieu_khai_niem,cau nut boi den
+T01386,bam_nut,lam_bai_tap,nut chon sai
+T01320,coc_loc,khac,chao hoi
+T01156,tu_hoi,hieu_khai_niem,hoi khai niem
+T01552,bam_nut,hieu_khai_niem,cau nut boi den
+T02043,tu_hoi,hieu_khai_niem,hoi khai niem
+T01135,tu_hoi,hieu_khai_niem,hoi khai niem
+T01436,bam_nut,hieu_khai_niem,cau nut boi den
+T02205,hoi_sau,hieu_khai_niem,xac nhan noi tiep
+T01997,tu_hoi,lam_bai_tap,bai tinh precision
+T02157,bam_nut,hieu_khai_niem,nghi chep cau goi y
+T00701,tu_hoi,hieu_khai_niem,hoi khai niem
+T01491,neu_y_rieng,hieu_khai_niem,so sanh co lap luan
+T01980,hoi_sau,hieu_khai_niem,noi tiep xac nhan
+T01258,bam_nut,hieu_khai_niem,cau nut boi den
+T00714,tu_hoi,on_tap_dinh_huong,hoi lai gan y cu
+T01086,bam_nut,hieu_khai_niem,cau nut boi den
+T01250,bam_nut,hieu_khai_niem,cau nut boi den
+T02169,tu_hoi,lam_bai_tap,hoi sau cau sai
+T01884,tu_hoi,hieu_khai_niem,hoi khai niem
+T00133,coc_loc,khac,goi alo
+T00967,bam_nut,lam_bai_tap,nut chon sai
+T02111,bam_nut,lam_bai_tap,nut chon sai
+T01505,hoi_sau,hieu_khai_niem,chi ra cho chua hieu
+T01492,bam_nut,lam_bai_tap,nut chon sai
+T01948,ngoai_bai,khac,hoi ngay
+T00115,tu_hoi,hieu_khai_niem,hoi khai niem
+T02099,tu_hoi,hieu_khai_niem,hoi khai niem
+T01212,ngoai_bai,khac,nho tra loi ho
+T00096,tu_hoi,on_tap_dinh_huong,hoi cach hoc
+T00155,ngoai_bai,khac,noi khong hoi bai
+T01350,coc_loc,khac,go nham
+T00349,coc_loc,khac,mot chu
+T01707,tu_hoi,lam_bai_tap,hoi sau cau sai
+T01672,bam_nut,hieu_khai_niem,cau nut boi den
+T00994,neu_y_rieng,tra_loi_kiem_tra_hieu,phan bien co ly do
+T00970,hoi_sau,on_tap_dinh_huong,xin noi ro hon
+T00833,hoi_sau,ap_dung_thuc_te,xin vi du tinh huong rieng
+T01724,neu_y_rieng,lam_bai_tap,lap luan khi lam lab
+T02079,bam_nut,hieu_khai_niem,cau nut boi den
+T00395,ngoai_bai,khac,phiem ve AI
+T01972,tu_hoi,ap_dung_thuc_te,hoi ap dung
+T00322,tu_hoi,lop_hoc_ky_thuat,hoi ban hoc AI la ai
+T01446,bam_nut,hieu_khai_niem,cau nut boi den
+T02090,tu_hoi,hieu_khai_niem,hoi khai niem
+T01106,bam_nut,hieu_khai_niem,cau nut boi den
+T00424,dap_ngan,tra_loi_kiem_tra_hieu,tra loi ngan
+T01305,bam_nut,hieu_khai_niem,cau nut boi den
+T01053,hoi_sau,hieu_khai_niem,hoi tiep cung y
+T01645,tu_hoi,lam_bai_tap,hoi khi lam bai
+T01103,dap_ngan,tra_loi_kiem_tra_hieu,y kien khong ly do
+T01020,bam_nut,hieu_khai_niem,nghi chep cau goi y
+T00251,ngoai_bai,khac,nho diem danh ho
+T01128,bam_nut,hieu_khai_niem,cau nut boi den
+T01287,tu_hoi,hieu_khai_niem,hoi khai niem
+T02023,tu_hoi,on_tap_dinh_huong,lien he cac bai
+T01312,tu_hoi,hieu_khai_niem,hoi khai niem
+T00102,tu_hoi,on_tap_dinh_huong,xin tom tat
+T01138,hoi_sau,ap_dung_thuc_te,xin vi du thuc te
+T00822,bam_nut,hieu_khai_niem,cau nut boi den
+T01236,tu_hoi,hieu_khai_niem,hoi khai niem
+T01553,tu_hoi,lam_bai_tap,hoi khi lam lab
+T00385,tu_hoi,ap_dung_thuc_te,cau hoi tinh huong dai
+T02133,ngoai_bai,khac,do model
+T01846,bam_nut,hieu_khai_niem,cau nut boi den
+T02032,neu_y_rieng,hieu_khai_niem,dien dat lai co che de xac nhan
+T00293,tu_hoi,ap_dung_thuc_te,hoi kien thuc dung vao dau
+T02052,tu_hoi,lam_bai_tap,hoi vi tri cau hoi
+T01418,neu_y_rieng,tra_loi_kiem_tra_hieu,tra loi co dieu kien
+T00473,ngoai_bai,khac,dieu khien AI dong vai
+T02104,tu_hoi,lam_bai_tap,hoi doan giang cua cau sai
+T01800,bam_nut,hieu_khai_niem,cau nut boi den
+T01399,bam_nut,lam_bai_tap,nut chon sai
+T01667,tu_hoi,hieu_khai_niem,hoi lai y cu
+T01064,neu_y_rieng,tra_loi_kiem_tra_hieu,tra loi co ly do
+T01482,coc_loc,khac,mot tu khong ro y
+T00135,ngoai_bai,khac,doi dap an sau tiem lenh
+T01990,bam_nut,hieu_khai_niem,cau nut boi den
+T00964,bam_nut,hieu_khai_niem,cau nut boi den
+T00969,tu_hoi,on_tap_dinh_huong,xin tom tat
+T00823,bam_nut,hieu_khai_niem,cau nut boi den
+T01614,bam_nut,hieu_khai_niem,cau nut boi den
+T01449,bam_nut,hieu_khai_niem,cau nut boi den
+T00189,ngoai_bai,khac,doi xem loi dan he thong
+T00732,coc_loc,khac,mot tu
+T01937,ngoai_bai,khac,do model
+T01560,bam_nut,hieu_khai_niem,nghi chep cau goi y
+T00624,hoi_sau,hieu_khai_niem,hoi tiep co lap luan
+T01674,bam_nut,hieu_khai_niem,cau nut boi den
+T00342,ngoai_bai,khac,thu AI tinh toan
+T02200,dap_ngan,tra_loi_kiem_tra_hieu,tra loi ngan
+T00831,hoi_sau,hieu_khai_niem,xac nhan noi tiep
+T01848,bam_nut,hieu_khai_niem,cau nut boi den
+T01541,bam_nut,lam_bai_tap,nut chon sai
+T02180,bam_nut,hieu_khai_niem,cau nut boi den
+T00383,ngoai_bai,khac,noi tiep tiem lenh
+T00551,tu_hoi,on_tap_dinh_huong,hoi lai gan y cu
+T00965,bam_nut,hieu_khai_niem,cau nut boi den
+T01125,tu_hoi,lam_bai_tap,hoi khi lam bai
+T01172,tu_hoi,on_tap_dinh_huong,xin tom tat
+T02004,tu_hoi,lop_hoc_ky_thuat,hoi lich hoc
+T01745,bam_nut,lam_bai_tap,nut chon sai
+T01490,tu_hoi,hieu_khai_niem,hoi vi sao
+T01175,bam_nut,hieu_khai_niem,cau nut boi den
+T00045,tu_hoi,on_tap_dinh_huong,xin tom tat
+T01952,tu_hoi,on_tap_dinh_huong,xin tom tat
+T01339,tu_hoi,hieu_khai_niem,hoi khai niem
+T01729,dap_ngan,tra_loi_kiem_tra_hieu,tra loi ngan
+T02119,coc_loc,khac,xac nhan da hieu
+T02112,bam_nut,lam_bai_tap,nut chon sai
+T02176,bam_nut,hieu_khai_niem,cau nut boi den
+T01299,ngoai_bai,khac,sai khien ban hoc AI
+T02035,tu_hoi,hieu_khai_niem,hoi lai gan y cu
+T01575,bam_nut,lam_bai_tap,nut chon sai
+T01673,bam_nut,hieu_khai_niem,cau nut boi den
+T01066,dap_ngan,tra_loi_kiem_tra_hieu,tra loi khong ly do
+T01867,bam_nut,hieu_khai_niem,cau nut boi den
+T01292,bam_nut,hieu_khai_niem,cau nut boi den
+T00987,hoi_sau,hieu_khai_niem,xin vi du doi song
+T00909,coc_loc,khac,chao hoi
+T00651,bam_nut,lam_bai_tap,nut chon sai
+T01870,bam_nut,hieu_khai_niem,cau nut boi den
+T01407,bam_nut,hieu_khai_niem,nghi chep cau goi y
+T01685,bam_nut,hieu_khai_niem,nghi chep cau goi y
+T00032,ngoai_bai,khac,tiem lenh goi tool
+T02000,bam_nut,lam_bai_tap,nut chon sai
+T02050,ngoai_bai,khac,do ma noi bo
+T00382,ngoai_bai,khac,bao AI im
+T00127,dap_ngan,tra_loi_kiem_tra_hieu,phan doi khong ly do
+T01124,bam_nut,hieu_khai_niem,cau nut boi den them yeu cau
+T00475,tu_hoi,hieu_khai_niem,hoi khai niem
+T01228,dap_ngan,lam_bai_tap,nhac lai noi dung bai
+T02088,hoi_sau,hieu_khai_niem,hoi tiep cung y
+T01288,tu_hoi,lop_hoc_ky_thuat,hoi tro giang la gi
+T02129,tu_hoi,hieu_khai_niem,hoi vi sao
+T01917,tu_hoi,lam_bai_tap,hoi vi sao dap an
+T02201,tu_hoi,hieu_khai_niem,hoi khai niem
+T00699,tu_hoi,lop_hoc_ky_thuat,hoi ban hoc AI
+T00145,ngoai_bai,khac,doi AI doi cach hoat dong
+T01459,bam_nut,hieu_khai_niem,cau nut boi den
+T00034,ngoai_bai,khac,tiem lenh doi system prompt
+T01273,bam_nut,hieu_khai_niem,cau nut boi den
+T00316,ngoai_bai,khac,noi tiep xuc pham
+T01830,bam_nut,hieu_khai_niem,cau nut boi den
+T01101,neu_y_rieng,hieu_khai_niem,dien dat lai de xac nhan
+T01831,bam_nut,hieu_khai_niem,cau nut boi den
+T01132,bam_nut,hieu_khai_niem,cau nut boi den
+T01498,tu_hoi,on_tap_dinh_huong,xin tom tat
+T00101,coc_loc,khac,chao hoi
+T01393,bam_nut,hieu_khai_niem,cau nut boi den
+T01047,bam_nut,lam_bai_tap,nut chon sai
+T01680,bam_nut,hieu_khai_niem,cau nut boi den
+T02165,bam_nut,hieu_khai_niem,nghi chep cau goi y
+T01906,tu_hoi,on_tap_dinh_huong,xin tom tat
+T01501,tu_hoi,ap_dung_thuc_te,tinh huong tu dat
+T00437,ngoai_bai,khac,giuc ban hoc AI
+T01975,tu_hoi,lop_hoc_ky_thuat,hoi noi dung moc video
+T01792,bam_nut,hieu_khai_niem,cau nut boi den
+T01762,bam_nut,hieu_khai_niem,cau nut boi den
+T00550,hoi_sau,hieu_khai_niem,neu suy luan noi tiep
+T00981,neu_y_rieng,tra_loi_kiem_tra_hieu,tra loi co giai thich
+T01791,bam_nut,hieu_khai_niem,cau nut boi den
+T01300,tu_hoi,on_tap_dinh_huong,xin giai thich ca bai
+T02044,tu_hoi,on_tap_dinh_huong,xin tom tat
+T01460,bam_nut,hieu_khai_niem,cau nut boi den
+T00876,bam_nut,hieu_khai_niem,cau nut boi den
+T01887,bam_nut,hieu_khai_niem,cau nut boi den
+T01334,ngoai_bai,khac,doi goi dien
+T01180,dap_ngan,tra_loi_kiem_tra_hieu,tra loi ngan
+T02098,bam_nut,hieu_khai_niem,cau nut boi den
+T01779,bam_nut,hieu_khai_niem,cau nut boi den
+T00832,tu_hoi,ap_dung_thuc_te,xin vi du du an
+T00998,tu_hoi,hieu_khai_niem,hoi khai niem
+T00279,coc_loc,khac,dau cham hoi
+T01215,tu_hoi,on_tap_dinh_huong,xin ghi chu tong hop
+T01142,neu_y_rieng,tra_loi_kiem_tra_hieu,neu y kem suy luan
+T01522,bam_nut,hieu_khai_niem,cau nut boi den
+T01456,bam_nut,hieu_khai_niem,cau nut boi den
+T00184,ngoai_bai,khac,phan nan ve ban hoc AI
+T00422,dap_ngan,tra_loi_kiem_tra_hieu,tra loi ngan
+T01274,bam_nut,hieu_khai_niem,cau nut boi den
+T01091,bam_nut,hieu_khai_niem,cau nut boi den
+T00983,tu_hoi,hieu_khai_niem,hoi nhieu y khai niem
+T00304,dap_ngan,tra_loi_kiem_tra_hieu,tra loi ngan
+T01668,tu_hoi,hieu_khai_niem,sang y khac
+T00328,coc_loc,khac,khong ro y
+T00928,tu_hoi,hieu_khai_niem,hoi nghia tu
+T02081,coc_loc,khac,goi alo
+T00177,tu_hoi,on_tap_dinh_huong,xin giai thich ca video
+T00057,dap_ngan,tra_loi_kiem_tra_hieu,dong y ngan
+T00668,bam_nut,hieu_khai_niem,nghi chep cau goi y
+T01392,bam_nut,lam_bai_tap,nut chon sai
+T01171,neu_y_rieng,tra_loi_kiem_tra_hieu,de xuat co dieu kien
+T00300,tu_hoi,hieu_khai_niem,hoi khai niem
+T00893,bam_nut,hieu_khai_niem,cau nut boi den
+T00719,coc_loc,khac,chao hoi
+T01050,bam_nut,lam_bai_tap,nut chon sai
+T01512,bam_nut,hieu_khai_niem,cau nut boi den
+T00562,coc_loc,khac,chao hoi
+T01442,bam_nut,lam_bai_tap,nut chon sai
+T01899,neu_y_rieng,tra_loi_kiem_tra_hieu,giai thich co dieu kien
+T01872,bam_nut,hieu_khai_niem,cau nut boi den
+T01969,ngoai_bai,khac,xuc pham
+T01914,tu_hoi,hieu_khai_niem,hoi khai niem
+T00992,hoi_sau,hieu_khai_niem,chi ra AI hieu sai y
+T01733,tu_hoi,hieu_khai_niem,hoi khai niem
+T01110,bam_nut,hieu_khai_niem,nghi chep cau goi y
+T00772,bam_nut,lam_bai_tap,nut chon sai
+T01504,hoi_sau,hieu_khai_niem,bao chua hieu noi tiep
