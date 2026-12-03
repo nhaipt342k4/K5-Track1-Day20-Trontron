@@ -262,27 +262,60 @@ Khớp … / 10. Những trường hợp lệch và vì sao:
 
 ## Dashboard (Bước 5)
 
-**Ảnh dashboard:** `dashboard/dashboard.png` · **Nguồn:** link Sheets hoặc Looker Studio (quyền xem), hoặc file trong `dashboard/`
+**Ảnh dashboard:** [`dashboard/dashboard.png`](dashboard/dashboard.png) · **Nguồn:**
+- script [`scripts/07_dashboard.py`](scripts/07_dashboard.py) vẽ ảnh từ các bảng đã tổng hợp trong [`dashboard/data/`](dashboard/data/) và [`clean/metrics.json`](clean/metrics.json);
+- không có data gốc hay chữ người học;
+- chạy lại toàn bộ: `python work/scripts/01_filter_accounts.py` … `07_dashboard.py` theo thứ tự.
 
 ### A. Tổng quan (tối đa 6 thẻ)
 
 | Thẻ | Con số | Định nghĩa | Mẫu số | Output hay outcome |
 |---|---|---|---|---|
-| | | | | |
+| Activation 7 ngày | **30,0%** (160) · so với "mở video" 98,7% | Xem hết ≥ 1 video (phủ ≥ 90%, gộp đoạn trùng) trong 7 ngày kể từ ngày có dấu vết đầu tiên | 533 người hoạt động có ngày đầu ≤ 23/11 | Outcome |
+| North Star · buổi học chủ động | **8,2%** tuần 23/11 · so với 11,7% (09/11), 18,7% (16/11) | Trong tuần, cùng một ngày học: xem hết ≥ 1 video **và** tự tạo ý (tin tự viết cho AI, không tính bấm nút hay chép gợi ý; hoặc viết sổ) | Người có ≥ 1 ngày hoạt động trong tuần (245 tuần 23/11) | Outcome |
+| Retention tuần 1 · cohort 09/11 | **43,5%** · tuần 2: 40,3% · nếu đếm phiên: 25,3% | Có ≥ 1 ngày hoạt động ở tuần kế tiếp tuần đầu tiên | 352 người có dấu vết đầu tiên trong tuần 09/11 | Outcome |
+| Xem hết video | **41,2%** · chỉ cặp đã phát ≥ 1 giây: 69,2% | Cặp người × video có phủ ≥ 90% | 4.931 cặp người × video đã mở | Output |
+| Tự viết cho trợ giảng AI | **28,6%** · tính cả bấm nút: 34,9% | Có ≥ 1 tin tự viết. **Không** tính tin bấm nút (40,0% tin) hay tin chép nguyên câu gợi ý slide | 588 người hoạt động 07/10–30/11 | Output |
+| Sổ hiểu bài · viết ≥ 1 ý | **8,1%** · mở sổ 36,7% · 64% người viết đã viết lại sau nhận xét | Viết ≥ 1 ý trong sổ (file 07) | 308 người hoạt động từ 17/11 thuộc lớp `AI20K Level 3-4` | Output (viết lại sau nhận xét: outcome) |
+
+Dưới thẻ có một dòng **chỉ số canh chừng**:
+- hỏi lại cùng câu: 11,9%;
+- "xem hết" giả nhờ tua tới cuối: 4,9% cặp có `video_ended`;
+- độ trễ AI: p50 2,4 giây, p90 4,7 giây.
 
 ### B. Theo tính năng
-- **Video:**
-- **Trợ giảng AI:**
-- **Sổ hiểu bài:**
+- **Video · bỏ dở ở đâu?** Đường "% cặp đã phát tới mốc x%", tính trên 2.935 cặp đã phát ≥ 1 giây.
+  - Rơi mạnh nhất ở 20% đầu video (94,7% → 82,2%), rồi đi ngang. 67,3% cặp phát tới giây cuối.
+  - Trước đó còn một chỗ rơi lớn hơn mà biểu đồ không thấy: **1.996/4.931 cặp (40%) mở video mà không phát giây nào**.
+- **Trợ giảng AI · hỏi lúc nào, ở đoạn nào?** Biểu đồ chấm: vị trí trong video (% độ dài) × ngày học. Có 1.313 tin nối được với video (thêm phát hiện: tên video ở file 05, bỏ thư mục và đuôi `.txt`, khớp được 79% mã video ở file 03).
+  - Tin tự viết dồn ở **20% đầu (40,3%)** và **20% cuối (23,7%)** video.
+  - Tin bấm nút dồn ở cuối video, nơi có slide câu gợi ý.
+  - Ngày học 1 có nhiều tin nhất (408 tin).
+- **Sổ hiểu bài · từ 17/11 ai dùng, dùng tới đâu?** Ba đường theo ngày: số người mở sổ, được nhận xét, viết lại sau nhận xét.
+  - Phễu: 308 thấy được → 113 mở → 25 viết → 16 viết lại.
+  - Đỉnh **27/11: 45 người mở sổ** trong một ngày, gấp khoảng 5 lần ngày thường. Cùng ngày là đợt xem bù video: p90 ngày xem của hầu hết ngày học rơi vào 26–28/11.
 
 ### C. Phân nhóm người dùng (điền ở Chặng 4)
+
+Ba nhóm (định nghĩa ở [`4-segments.md`](4-segments.md)):
+- Ghé qua: 302 người (51,4%);
+- Học đều: 206 người (35,0%);
+- Học chủ động (pro): 80 người (13,6%).
+
+Biểu đồ cột so 3 tính năng giữa các nhóm: % xem hết ≥ 1 video (11% · 48% · 81%), % dùng trợ giảng AI, % mở sổ. Video không dùng để chia nhóm, nên khác biệt ở video là khác biệt thật, không do cách chia.
 
 ### Ba insight
 
 | # | Điều thấy (có số) | Vì sao có thể như vậy | Nên làm gì hoặc kiểm gì tiếp |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | **Mở video gần như ai cũng làm, xem hết thì không.** 98,7% người mới mở video trong 7 ngày đầu, nhưng chỉ 30,0% xem hết ≥ 1 video. 40% cặp người × video mở mà không phát giây nào; trong cặp có phát, rơi 12 điểm ở 20% đầu | Người học mở để "lướt" hoặc xem danh sách. Video có thể không tự phát. Một số mở nhiều video cùng lúc. Đầu video là phần chào và giới thiệu, dễ bỏ | Kiểm: mở mà không phát là do không bấm phát hay do trình phát lỗi (cần sự kiện `video_play_clicked`). Thử rút ngắn phần mở đầu video. Theo dõi activation theo tuần |
+| 2 | **Kiểm H1: tự viết cho AI ở tuần đầu đi kèm quay lại, nhưng phần lớn là do mức tham gia chung.** Cohort 09/11: tự viết ≥ 1 tin tuần đầu → quay lại tuần 1 là 59,5% (44/74), không tự viết là 39,2% (109/278). Nhưng chỉ xét người đã xem hết ≥ 1 video tuần đầu: 74,5% (35/47) so với 71,4% (40/56), chênh còn 3 điểm | Người tự viết cũng là người học nhiều hơn nói chung. Xem hết video đã giải thích phần lớn chênh lệch | **H1: chưa đủ chứng cứ** (chênh lệch còn lại nhỏ, mẫu 47 và 56 người). Muốn biết AI có làm người học quay lại không thì cần thử nghiệm A/B (ví dụ bật hoặc tắt bạn học AI hỏi ngược) |
+| 3 | **Kiểm H3: câu hỏi tự viết dồn đúng chỗ video rơi mạnh nhất.** 40,3% tin tự viết rơi vào 20% đầu video, đúng đoạn rơi 12 điểm (lớn nhất). 20% cuối có 23,7% tin và rơi thêm 6,5 điểm. Đoạn giữa (20–80%) chỉ có 36% tin và rơi tổng 7,6 điểm | Đầu video người học chưa nắm bối cảnh nên hỏi "bài này nói gì". Cuối video là slide câu gợi ý và bạn học AI hỏi ngược | **H3: đúng một phần.** Trùng vị trí, nhưng chưa phân biệt được "hỏi vì khó" hay "hỏi trước khi xem" (HV2F457E hỏi ở giây 0 rồi chuyển tab). Kiểm tiếp: người hỏi ở 20% đầu có xem tiếp tới hết không |
 
 Giả thuyết ở Bước 1 được kiểm: đúng, sai, hay chưa đủ data?
+- **H1** (tự viết → quay lại): **chưa đủ chứng cứ.** Chênh 20 điểm thô, nhưng chỉ còn 3 điểm khi kiểm soát việc xem hết video (insight 2).
+- **H2** (viết sổ → xem hết nhiều hơn): **chưa đủ chứng cứ.**
+  - Sau 17/11, người viết sổ xem hết trung bình 4,0 video, người mở mà không viết 3,9, người không mở 1,8.
+  - Nhưng trung vị của người viết chỉ là 1, mẫu chỉ 25 người. Kỳ trước và sau 17/11 dài khác nhau (1 tuần so với 2 tuần).
+  - Trước 17/11, người viết sổ xem hết trung bình 1,8 video, thấp hơn người không mở (3,7). Có thể sổ thu hút người học muộn, chưa thể nói sổ làm họ học nhiều hơn.
+- **H3** (hỏi AI ở chỗ khó): **đúng một phần** (insight 3).
